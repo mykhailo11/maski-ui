@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer utilities {
+  .util-spacing-x { @apply px-10; }
+  .util-spacing-y { @apply py-10; }
+  .util-spacing { @apply util-spacing-x util-spacing-y; }
+}
+
+@layer components {
+  .comp-button { @apply border; }
+}
+
+:root {
+  
+}
