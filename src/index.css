@@ -6,12 +6,19 @@
   .util-spacing-x { @apply px-10; }
   .util-spacing-y { @apply py-10; }
   .util-spacing { @apply util-spacing-x util-spacing-y; }
+  .util-spacing-sm { @apply p-6; }
+  .util-gap-sm { @apply gap-6; }
+  .util-gap { @apply gap-10; }
+  .util-gap-md { @apply gap-20; }
+  .util-gap-lg { @apply gap-40; }
+  .util-switch { @apply flex flex-col lg:flex-row; }
 }
 
 @layer components {
-  .comp-button { @apply border; }
+  .comp-button { @apply border w-fit p-2; }
 }
 
 :root {
-  
+  --util-spacing: theme(spacing.10);
+  --util-title-size: theme(fontSize.8xl);
 }

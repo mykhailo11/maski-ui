@@ -9,7 +9,6 @@ i18next
         {
             lng: "ua",
             fallbackLng: "en",
-            debug: true,
             interpolation: {
                 escapeValue: false,
             },

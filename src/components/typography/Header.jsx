@@ -6,10 +6,10 @@ export const headerType = {
     subheader: "text-4xl"
 };
 
-const Header = ({ label, type }) => {
+const Header = ({ label, type, className }) => {
     const translator = useTranslator();
     return (
-        <div className={type}>
+        <div className={`${type} w-fit ${className}`}>
             {translator(label)}
         </div>
     );
