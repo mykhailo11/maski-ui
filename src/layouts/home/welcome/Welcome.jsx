@@ -1,0 +1,22 @@
+import Button from "../../../components/buttons/Button";
+import Header, { headerType } from "../../../components/typography/Header";
+import useTranslator from "../../../hooks/useTranslator";
+import placeholder from "../../../assets/img-placeholder.svg";
+import Image from "../../../components/image/Image";
+
+const Welcome = () => {
+    const translator = useTranslator();
+    return (
+        <div className="min-h-screen w-full util-spacing util-switch items-center justify-center util-gap">
+            <div className="items-center lg:items-start flex flex-col util-gap-sm">
+                <Header label="theater" type={headerType.header}/>
+                <Header label="theater-title" type={headerType.title}/>
+                <p>{translator("welcome.theater-description")}</p>
+                <Button label="see-more"/>
+            </div>
+            <Image image={placeholder} className="lg:h-[calc(50vw-2*var(--util-spacing))] w-[calc(100vh-2*var(--util-spacing))]"/>
+        </div>
+    );
+}
+
+export default Welcome;
