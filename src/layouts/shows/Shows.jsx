@@ -1,0 +1,128 @@
+import TitlePanel from "../../components/layout/TitlePanel";
+import placeholder from "../../assets/img-placeholder.svg";
+import Show from "./Show";
+import { useState } from "react";
+import * as motion from "motion/react-client";
+
+const Shows = () => {
+    // for testing purposes
+    const [shows, setShows] = useState(
+        [
+            {
+                id: 0,
+                title: "title",
+                description: "description",
+                longDescription: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo dolorem possimus sunt et asperiores eligendi cupiditate architecto cumque explicabo quisquam.",
+                logo: placeholder,
+                actors: [
+                    {
+                        id: 1,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    },
+                    {
+                        id: 2,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    },
+                    {
+                        id: 3,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    }
+                ]
+            },
+            {
+                id: 1,
+                title: "title",
+                description: "description",
+                longDescription: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo dolorem possimus sunt et asperiores eligendi cupiditate architecto cumque explicabo quisquam.",
+                logo: placeholder,
+                actors: [
+                    {
+                        id: 2,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    },
+                    {
+                        id: 3,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    },
+                    {
+                        id: 1,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    }
+                ]
+            },
+            {
+                id: 2,
+                title: "title",
+                description: "description",
+                longDescription: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo dolorem possimus sunt et asperiores eligendi cupiditate architecto cumque explicabo quisquam.",
+                logo: placeholder,
+                actors: [
+                    {
+                        id: 4,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    },
+                    {
+                        id: 2,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    },
+                    {
+                        id: 1,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    }
+                ]
+            },
+            {
+                id: 3,
+                title: "title",
+                description: "description",
+                longDescription: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo dolorem possimus sunt et asperiores eligendi cupiditate architecto cumque explicabo quisquam.",
+                logo: placeholder,
+                actors: [
+                    {
+                        id: 0,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    },
+                    {
+                        id: 0,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    },
+                    {
+                        id: 0,
+                        fullName: "Name Name",
+                        description: "description",
+                        picture: placeholder
+                    }
+                ]
+            }
+        ]
+    );
+    return (
+        <TitlePanel title="our-shows" className="flex flex-col items-center util-gap w-full" containerClassName="min-h-screen">
+            {shows.map((item, index) => <Show key={index} show={item} />)}
+        </TitlePanel>
+    )
+};
+
+export default Shows;

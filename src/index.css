@@ -6,6 +6,7 @@
   .util-spacing-x { @apply px-10; }
   .util-spacing-y { @apply py-10; }
   .util-spacing { @apply util-spacing-x util-spacing-y; }
+  .util-spacing-top-sm { @apply pt-6; }
   .util-spacing-sm { @apply p-6; }
   .util-gap-sm { @apply gap-6; }
   .util-gap { @apply gap-10; }
@@ -15,10 +16,11 @@
 }
 
 @layer components {
-  .comp-button { @apply border w-fit p-2; }
+  .comp-button { @apply border w-auto p-2; }
 }
 
 :root {
   --util-spacing: theme(spacing.10);
+  --util-spacing-sm: theme(spacing.6);
   --util-title-size: theme(fontSize.8xl);
 }
