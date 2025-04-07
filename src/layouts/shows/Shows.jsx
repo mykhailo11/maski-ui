@@ -2,7 +2,6 @@ import TitlePanel from "../../components/layout/TitlePanel";
 import placeholder from "../../assets/img-placeholder.svg";
 import Show from "./Show";
 import { useState } from "react";
-import * as motion from "motion/react-client";
 
 const Shows = () => {
     // for testing purposes

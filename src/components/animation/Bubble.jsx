@@ -1,6 +1,5 @@
 import { AnimatePresence } from "motion/react";
 import * as motion from "motion/react-client";
-import { useEffect, useState } from "react";
 
 const variants = {
     expanded: {
@@ -15,12 +14,12 @@ const variants = {
     }
 };
 
-const Bubble = ({ collapsed, children, completeHandler, className }) => {
+const Bubble = ({ collapsed, children, className }) => {
     return (
         <AnimatePresence>
             {
                 !collapsed &&
-                <motion.div onAnimationComplete={completeHandler} className={className} variants={variants} initial="collapsed" exit="collapsed" >
+                <motion.div className={className} variants={variants} initial="collapsed" animate="expanded" exit="collapsed" >
                     {children}
                 </motion.div>
             }
