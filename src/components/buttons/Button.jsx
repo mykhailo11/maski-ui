@@ -1,9 +1,9 @@
 import useTranslator from "../../hooks/useTranslator";
 
-const Button = ({ label }) => {
+const Button = ({ label, onClick, className }) => {
     const translator = useTranslator();
     return (
-        <button className="comp-button">{translator(label)}</button>
+        <button className={`${className} comp-button`} onClick={onClick}>{translator(label)}</button>
     );
 }
 

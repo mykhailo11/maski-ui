@@ -1,8 +1,8 @@
 import { useState } from "react";
 import TitlePanel from "../../../components/layout/TitlePanel";
-import Actor from "./Actor";
 import placeholder from "../../../assets/img-placeholder.svg";
 import Button from "../../../components/buttons/Button";
+import Profile from "../../../components/image/Profile";
 
 const Actors = () => {
     // for testing purposes
@@ -44,7 +44,15 @@ const Actors = () => {
     return (
         <TitlePanel title="actors" className="flex flex-col items-center util-gap">
             <div className="w-full justify-center flex flex-wrap util-gap-md">
-                {actors.map(item => <Actor actor={item}/>)}
+                {
+                    actors.map(
+                        (item, index) => <Profile key={index}
+                            containerClassName="basis-auto"
+                            pictureClassName="w-40"
+                            picture={item.picture}
+                            title={item.fullName} />
+                    )
+                }
             </div>
             <Button label="see-more" />
         </TitlePanel>
