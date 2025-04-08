@@ -6,6 +6,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Layout from './layouts/Layout.jsx';
 import Home from './layouts/home/Home.jsx';
 import Shows from './layouts/shows/Shows.jsx';
+import Actors from './layouts/actors/Actors.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -15,6 +16,7 @@ createRoot(document.getElementById('root')).render(
           <Route path='' element={<Home/>}/>
           <Route path='shows' element={<Shows extended={false} title="shows"/>}/>
           <Route path='poster' element={<Shows extended={true} title="poster"/>}/>
+          <Route path='actors' element={<Actors />}/>
         </Route>
       </Routes>
     </BrowserRouter>

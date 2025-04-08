@@ -3,6 +3,7 @@ import TitlePanel from "../../../components/layout/TitlePanel";
 import placeholder from "../../../assets/img-placeholder.svg";
 import Button from "../../../components/buttons/Button";
 import Profile from "../../../components/image/Profile";
+import { Link } from "react-router-dom";
 
 const Actors = () => {
     // for testing purposes
@@ -54,7 +55,7 @@ const Actors = () => {
                     )
                 }
             </div>
-            <Button label="see-more" />
+            <Link to="/actors"><Button label="see-more" /></Link>
         </TitlePanel>
     );
 };
