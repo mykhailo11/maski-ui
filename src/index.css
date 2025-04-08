@@ -6,13 +6,16 @@
   .util-spacing-x { @apply px-10; }
   .util-spacing-y { @apply py-10; }
   .util-spacing { @apply util-spacing-x util-spacing-y; }
-  .util-spacing-top-sm { @apply pt-6; }
+  .util-spacing-t-sm { @apply pt-6; }
   .util-spacing-sm { @apply p-6; }
   .util-gap-sm { @apply gap-6; }
   .util-gap { @apply gap-10; }
   .util-gap-md { @apply gap-20; }
   .util-gap-lg { @apply gap-40; }
   .util-switch { @apply flex flex-col lg:flex-row; }
+  .util-spacing-l { @apply pl-10; }
+  .util-spacing-t { @apply pt-10; }
+  .util-spaced > *:not(:first-child) { @apply pl-10; }
 }
 
 @layer components {

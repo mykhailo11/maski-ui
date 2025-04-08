@@ -3,7 +3,7 @@ import placeholder from "../../assets/img-placeholder.svg";
 import Show from "./Show";
 import { useState } from "react";
 
-const Shows = () => {
+const Shows = ({ title, extended }) => {
     // for testing purposes
     const [shows, setShows] = useState(
         [
@@ -13,6 +13,8 @@ const Shows = () => {
                 description: "description",
                 longDescription: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo dolorem possimus sunt et asperiores eligendi cupiditate architecto cumque explicabo quisquam.",
                 logo: placeholder,
+                date: new Date(),
+                price: "500 uah",
                 actors: [
                     {
                         id: 1,
@@ -40,6 +42,8 @@ const Shows = () => {
                 description: "description",
                 longDescription: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo dolorem possimus sunt et asperiores eligendi cupiditate architecto cumque explicabo quisquam.",
                 logo: placeholder,
+                date: new Date(),
+                price: "500 uah",
                 actors: [
                     {
                         id: 2,
@@ -67,6 +71,8 @@ const Shows = () => {
                 description: "description",
                 longDescription: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo dolorem possimus sunt et asperiores eligendi cupiditate architecto cumque explicabo quisquam.",
                 logo: placeholder,
+                date: new Date(),
+                price: "500 uah",
                 actors: [
                     {
                         id: 4,
@@ -94,6 +100,8 @@ const Shows = () => {
                 description: "description",
                 longDescription: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nemo dolorem possimus sunt et asperiores eligendi cupiditate architecto cumque explicabo quisquam.",
                 logo: placeholder,
+                date: new Date(),
+                price: "500 uah",
                 actors: [
                     {
                         id: 0,
@@ -118,8 +126,8 @@ const Shows = () => {
         ]
     );
     return (
-        <TitlePanel title="our-shows" className="flex flex-col items-center util-gap w-full" containerClassName="min-h-screen">
-            {shows.map((item, index) => <Show key={index} show={item} />)}
+        <TitlePanel title={title} className="flex flex-col items-center util-gap w-full" containerClassName="min-h-screen">
+            {shows.map((item, index) => <Show extended={true} key={index} show={item} />)}
         </TitlePanel>
     )
 };

@@ -5,7 +5,16 @@ import Header, { headerType } from "../../components/typography/Header";
 import Dissolve from "../../components/animation/Dissolve";
 import useDissolve from "../../components/animation/useDissolve";
 
-const Show = ({ show }) => {
+const Extension = ({ show }) => {
+    return (
+        <div className="flex flex-col util-gap-sm">
+            <div className="text-nowrap">{show.date.toDateString()}</div>
+            <div>{show.price}</div>
+        </div>
+    );
+};
+
+const Show = ({ show, extended }) => {
     const [collapsed, setCollapsed] = useState(true);
     const contentProvider = useCallback(
         () => collapsed ? show.description : show.longDescription,
@@ -21,6 +30,11 @@ const Show = ({ show }) => {
     );
     return (
         <ExpandCard pictures={[show.logo, show.logo]}
+            extension={
+                extended ?
+                <Extension show={show} /> :
+                null
+            }
             references={{
                 label: "actors",
                 items: show.actors.map(
