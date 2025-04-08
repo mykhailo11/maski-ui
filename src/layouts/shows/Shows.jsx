@@ -127,7 +127,7 @@ const Shows = ({ title, extended }) => {
     );
     return (
         <TitlePanel title={title} className="flex flex-col items-center util-gap w-full" containerClassName="min-h-screen">
-            {shows.map((item, index) => <Show extended={true} key={index} show={item} />)}
+            {shows.map((item, index) => <Show extended={extended} key={index} show={item} />)}
         </TitlePanel>
     )
 };

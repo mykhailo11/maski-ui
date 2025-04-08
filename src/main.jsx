@@ -13,7 +13,8 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path='/' element={<Layout/>}>
           <Route path='' element={<Home/>}/>
-          <Route path='shows' element={<Shows/>}/>
+          <Route path='shows' element={<Shows extended={false} title="shows"/>}/>
+          <Route path='poster' element={<Shows extended={true} title="poster"/>}/>
         </Route>
       </Routes>
     </BrowserRouter>

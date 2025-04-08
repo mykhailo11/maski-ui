@@ -4,6 +4,7 @@ import Header, { headerType } from "../../../components/typography/Header";
 import { useState } from "react";
 import Button from "../../../components/buttons/Button";
 import Image from "../../../components/image/Image";
+import { Link } from "react-router-dom";
 
 const Announcement = () => {
     const [announcement, setAnnouncement] = useState(
@@ -18,7 +19,7 @@ const Announcement = () => {
             <div className="flex flex-col util-gap-sm items-center">
                 <Header type={headerType.header} label={announcement.title} />
                 <p>{announcement.description}</p>
-                <Button label="affiche" />
+                <Link to="/poster"><Button label="affiche" /></Link>
             </div>
         </TitlePanel>
     )

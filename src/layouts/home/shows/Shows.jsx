@@ -4,6 +4,7 @@ import placeholder from "../../../assets/img-placeholder.svg";
 import TitlePanel from "../../../components/layout/TitlePanel";
 import Carousel from "../../../components/layout/Carousel";
 import Button from "../../../components/buttons/Button";
+import { Link } from "react-router-dom";
 
 const Shows = () => {
 
@@ -39,7 +40,7 @@ const Shows = () => {
     return (
         <TitlePanel title="shows" className="flex flex-col items-center util-gap">
             <Carousel id="shows" containerClassName="w-full" itemClassName="w-full lg:max-w-[600px]" items={shows.map(item => <Show show={item} key={item.id} />)} />
-            <Button label="see-more" />
+            <Link to="/shows"><Button label="see-more" /></Link>
         </TitlePanel>
     );
 };
