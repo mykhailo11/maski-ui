@@ -4,7 +4,7 @@ import InfoCard from "../../components/layout/InfoCard";
 const Extension = ({ show }) => {
     return (
         <div className="flex flex-col util-gap-sm">
-            <div className="text-nowrap">{show.date.toDateString()}</div>
+            <div>{show.date.toDateString()}</div>
             <div>{show.price}</div>
         </div>
     );

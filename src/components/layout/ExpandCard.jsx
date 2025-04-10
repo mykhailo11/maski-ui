@@ -52,7 +52,7 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
         [collapsed]
     );
     return (
-        <div ref={cardRef} className={`${containerClassName} border util-spacing-sm w-full max-w-[1000px] items-center flex flex-col lg:flex-row overflow-hidden`}>
+        <div ref={cardRef} className={`${containerClassName} border util-spacing-sm w-full max-w-[400px] lg:max-w-[1000px] items-center flex flex-col lg:flex-row overflow-hidden`}>
             <motion.div onAnimationComplete={scrollHandler} variants={sliderVariants} initial="collapsed" animate={collapsed ? "collapsed" : "expanded"}
                 className="flex flex-col items-center justify-start lg:min-w-[30%] min-w-full"
                 style={sliderVariants.collapsed}>
@@ -83,7 +83,7 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
                 {
                     extension !== null &&
                     <motion.div variants={extensionVariants} initial="collapsed" animate={collapsed ? "collapsed" : "expanded"}>
-                        <Bubble className="flex items-center justify-center" collapsed={!collapsed}>
+                        <Bubble className="util-spacing-l-sm flex items-center justify-center" collapsed={!collapsed}>
                             {extension}
                         </Bubble>
                     </motion.div>

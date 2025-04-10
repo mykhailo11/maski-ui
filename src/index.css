@@ -14,6 +14,7 @@
   .util-gap-lg { @apply gap-40; }
   .util-switch { @apply flex flex-col lg:flex-row; }
   .util-spacing-l { @apply pl-10; }
+  .util-spacing-l-sm { @apply pl-6; }
   .util-spacing-t { @apply pt-10; }
   .util-spaced > *:not(:first-child) { @apply pl-10; }
 }
