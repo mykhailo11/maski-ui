@@ -21,6 +21,7 @@
 
 @layer components {
   .comp-button { @apply border w-auto p-2; }
+  .comp-test { @apply h-40 bg-gray-200 rounded-sm; }
 }
 
 :root {

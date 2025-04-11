@@ -3,6 +3,7 @@ import Header, { headerType } from "../../../components/typography/Header";
 import useTranslator from "../../../hooks/useTranslator";
 import placeholder from "../../../assets/img-placeholder.svg";
 import Image from "../../../components/image/Image";
+import { Link } from "react-router-dom";
 
 const Welcome = () => {
     const translator = useTranslator();
@@ -12,7 +13,7 @@ const Welcome = () => {
                 <Header label="theater" type={headerType.header}/>
                 <Header label="theater-title" type={headerType.title}/>
                 <p>{translator("welcome.theater-description")}</p>
-                <Button label="see-more"/>
+                <Link to="/theater"><Button label="see-more"/></Link>
             </div>
             <Image image={placeholder} className="lg:h-[calc(50vw-2*var(--util-spacing))] w-[calc(100vh-2*var(--util-spacing))]"/>
         </div>

@@ -5,6 +5,7 @@ import Bubble from "../animation/Bubble";
 import Button from "../buttons/Button";
 import Header, { headerType } from "../typography/Header";
 import Image from "../image/Image";
+import ImageSlider from "./ImageSlider";
 
 const sliderVariants = {
     expanded: {
@@ -54,9 +55,8 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
     return (
         <div ref={cardRef} className={`${containerClassName} border util-spacing-sm w-full max-w-[400px] lg:max-w-[1000px] items-center flex flex-col lg:flex-row overflow-hidden`}>
             <motion.div onAnimationComplete={scrollHandler} variants={sliderVariants} initial="collapsed" animate={collapsed ? "collapsed" : "expanded"}
-                className="flex flex-col items-center justify-start lg:min-w-[30%] min-w-full"
-                style={sliderVariants.collapsed}>
-                <Slider items={pictures.map((item, index) => <Image key={index} image={item} className="h-full object-cover aspect-[3/2]" />)} />
+                className="flex flex-col items-center justify-start lg:min-w-[30%] min-w-full">
+                <ImageSlider pictures={pictures}/>
                 <Bubble collapsed={collapsed}>
                     <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col flex-wrap">
                         <Header label={references.label} type={headerType.subheader} />
