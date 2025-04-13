@@ -83,7 +83,7 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
                 {
                     extension !== null &&
                     <motion.div variants={extensionVariants} initial="collapsed" animate={collapsed ? "collapsed" : "expanded"}>
-                        <Bubble className="util-spacing-l-sm flex items-center justify-center" collapsed={!collapsed}>
+                        <Bubble className="util-spacing-l-sm flex items-center justify-center" collapsed={!collapsed} initial="expanded">
                             {extension}
                         </Bubble>
                     </motion.div>

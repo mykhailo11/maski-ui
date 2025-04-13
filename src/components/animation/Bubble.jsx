@@ -14,12 +14,12 @@ const variants = {
     }
 };
 
-const Bubble = ({ collapsed, children, className }) => {
+const Bubble = ({ collapsed, children, className, initial = "collapsed" }) => {
     return (
         <AnimatePresence>
             {
                 !collapsed &&
-                <motion.div className={className} variants={variants} initial={collapsed ? "collapsed" : "expanded"} animate="expanded" exit="collapsed" >
+                <motion.div className={className} variants={variants} initial={initial} animate="expanded" exit="collapsed" >
                     {children}
                 </motion.div>
             }
