@@ -11,7 +11,7 @@ const Info = () => {
         }
     );
     return (
-        <TitlePanel title="theater" className="grid grid-cols-1 util-gap grid-rows-[repeat(3, auto)] lg:grid-rows-[repeat(2, auto)] lg:grid-cols-[500px_auto]" containerClassName="min-h-screen">
+        <TitlePanel title="theater" className="grid grid-cols-1 util-gap-md grid-rows-[repeat(3, auto)] lg:grid-rows-[repeat(2, auto)] lg:grid-cols-[500px_auto]" containerClassName="min-h-screen">
             <ImageSlider pictures={info.pictures} />
             <div className="lg:row-span-2 order-first lg:order-none">{info.info}</div>
             <ImageSlider pictures={info.pictures} wrapperClassName="" />
