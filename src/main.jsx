@@ -8,6 +8,7 @@ import Home from './layouts/home/Home.jsx';
 import Shows from './layouts/shows/Shows.jsx';
 import Actors from './layouts/actors/Actors.jsx';
 import Theater from './layouts/theater/Theater.jsx';
+import Reviews from './layouts/reviews/Reviews.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -19,6 +20,7 @@ createRoot(document.getElementById('root')).render(
           <Route path='poster' element={<Shows extended={true} title="poster"/>}/>
           <Route path='actors' element={<Actors />}/>
           <Route path='theater' element={<Theater />}/>
+          <Route path='reviews' element={<Reviews/>} />
         </Route>
       </Routes>
     </BrowserRouter>

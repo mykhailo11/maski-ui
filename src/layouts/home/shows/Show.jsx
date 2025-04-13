@@ -3,7 +3,7 @@ import Header, { headerType } from "../../../components/typography/Header";
 
 const Show = ({ show }) => {
     return (
-        <div className="flex util-gap-sm util-spacing-sm w-full border">
+        <div className="util-gap-sm w-full comp-card">
             <Image image={show.logo} className="w-[40%]" />
             <div className="flex flex-col util-gap-sm">
                 <Header label={show.title} type={headerType.subheader} />

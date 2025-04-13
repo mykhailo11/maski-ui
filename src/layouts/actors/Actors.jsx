@@ -147,7 +147,7 @@ const Actors = () => {
     );
 
     return (
-        <TitlePanel title="actors" className="flex flex-wrap lg:flex-col justify-center items-center util-gap w-full" containerClassName="min-h-screen">
+        <TitlePanel title="actors" className="flex flex-wrap lg:flex-col justify-center items-start lg:items-center util-gap w-full" containerClassName="min-h-screen">
             {actors.map((item, index) => <Actor key={index} actor={item} />)}
         </TitlePanel>
     )

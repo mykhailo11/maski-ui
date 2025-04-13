@@ -1,0 +1,55 @@
+import { useState } from "react";
+import Button from "../../components/buttons/Button";
+import Input from "../../components/input/Input";
+import TitlePanel from "../../components/layout/TitlePanel";
+import Header, { headerType } from "../../components/typography/Header";
+import Entry from "./Entry";
+
+const Reviews = () => {
+    // for testing purposes
+    const [reviews, setReviews] = useState(
+        [
+            {
+                id: 0,
+                fullName: "name name",
+                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
+            },
+            {
+                id: 0,
+                fullName: "name name",
+                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
+            },
+            {
+                id: 0,
+                fullName: "name name",
+                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
+            },
+            {
+                id: 0,
+                fullName: "name name",
+                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
+            },
+            {
+                id: 0,
+                fullName: "name name",
+                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
+            }
+        ]
+    );
+    return (
+        <TitlePanel title="reviews" className="flex flex-row flex-wrap util-gap-sm items-start justify-center">
+            <div className="w-full flex justify-center util-spacing-b">
+                <div className="w-full max-w-[800px] comp-card-grid grid-cols-[repeat(2, auto)] grid-rows-[repeat(5, auto)] util-gap-sm">
+                    <Header label="review" type={headerType.header} className="text-center col-span-2 w-full" />
+                    <Input className="col-span-2" type="text" name="fullName" value="" placeholder="full-name" />
+                    <Input className="col-span-2" type="text" name="fullName" value="" placeholder="email" />
+                    <Input className="col-span-2" type="textarea" name="fullName" value="" placeholder="comment" />
+                    <Button label="submit" className="w-min" />
+                </div>
+            </div>
+            {reviews.map((item) => <Entry review={item} />)}
+        </TitlePanel>
+    )
+};
+
+export default Reviews;

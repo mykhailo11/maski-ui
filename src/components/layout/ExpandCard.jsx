@@ -53,7 +53,7 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
         [collapsed]
     );
     return (
-        <div ref={cardRef} className={`${containerClassName} border util-spacing-sm w-full max-w-[400px] lg:max-w-[1000px] items-center flex flex-col lg:flex-row overflow-hidden`}>
+        <div ref={cardRef} className={`${containerClassName} comp-card w-full max-w-[400px] lg:max-w-[1000px] items-center flex-col lg:flex-row overflow-hidden`}>
             <motion.div onAnimationComplete={scrollHandler} variants={sliderVariants} initial="collapsed" animate={collapsed ? "collapsed" : "expanded"}
                 className="flex flex-col items-center justify-start lg:min-w-[30%] min-w-full">
                 <ImageSlider pictures={pictures}/>
