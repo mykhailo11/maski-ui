@@ -19,7 +19,7 @@ const Bubble = ({ collapsed, children, className }) => {
         <AnimatePresence>
             {
                 !collapsed &&
-                <motion.div className={className} variants={variants} initial="collapsed" animate="expanded" exit="collapsed" >
+                <motion.div className={className} variants={variants} initial={collapsed ? "collapsed" : "expanded"} animate="expanded" exit="collapsed" >
                     {children}
                 </motion.div>
             }
