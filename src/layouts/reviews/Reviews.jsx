@@ -37,7 +37,7 @@ const Reviews = () => {
         ]
     );
     return (
-        <TitlePanel title="reviews" className="flex flex-row flex-wrap util-gap-sm items-start justify-center">
+        <TitlePanel title="reviews" className="flex flex-row flex-wrap util-gap items-start justify-center">
             <div className="w-full flex justify-center util-spacing-b">
                 <div className="w-full max-w-[800px] comp-card-grid grid-cols-[repeat(2, auto)] grid-rows-[repeat(5, auto)] util-gap-sm">
                     <Header label="review" type={headerType.header} className="text-center col-span-2 w-full" />
@@ -47,7 +47,7 @@ const Reviews = () => {
                     <Button label="submit" className="w-min" />
                 </div>
             </div>
-            {reviews.map((item) => <Entry review={item} />)}
+            {reviews.map((item, index) => <Entry key={index} review={item} />)}
         </TitlePanel>
     )
 };

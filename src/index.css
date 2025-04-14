@@ -25,12 +25,19 @@
 }
 
 @layer components {
-  .comp-button { @apply border w-auto py-2 px-8; }
+  .comp-button { @apply border w-auto py-2 px-8 hover:bg-slate-400; }
   .comp-test { @apply h-40 bg-gray-200 rounded-sm; }
   .comp-input { @apply bg-slate-200 block box-border w-full py-2 px-8 rounded-full focus:outline-none focus:bg-slate-500 focus:text-white; }
   .comp-textarea { @apply bg-slate-200 block box-border w-full py-2 px-8 rounded-lg focus:outline-none focus:bg-slate-500 focus:text-white; }
   .comp-card { @apply util-spacing-sm border flex; }
   .comp-card-grid { @apply util-spacing-sm border grid; }
+  .comp-header {
+    @apply z-50 bg-white border-b sticky top-0 util-gap-sm util-spacing-sm grid grid-cols-5 place-items-center;
+  }
+  .comp-footer {
+    @apply border-t util-spacing-sm util-gap-sm items-center flex flex-col;
+  }
+  .comp-header > div, .comp-footer > div div { @apply hover:text-slate-500; }
 }
 
 :root {

@@ -4,11 +4,14 @@ import useTranslator from "../../../hooks/useTranslator";
 import placeholder from "../../../assets/img-placeholder.svg";
 import Image from "../../../components/image/Image";
 import { Link } from "react-router-dom";
+import { useContext } from "react";
+import LayoutContext from "../../LayoutContext";
 
 const Welcome = () => {
     const translator = useTranslator();
+    const { layoutContext } = useContext(LayoutContext);
     return (
-        <div className="min-h-screen w-full util-spacing util-switch items-center justify-center util-gap">
+        <div style={{ minHeight: `calc(100vh - ${layoutContext.headerHeight}px)` }} className="w-full util-spacing util-switch items-center justify-center util-gap">
             <div className="items-center lg:items-start flex flex-col util-gap-sm">
                 <Header label="theater" type={headerType.header}/>
                 <Header label="theater-title" type={headerType.title}/>
