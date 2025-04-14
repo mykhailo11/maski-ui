@@ -1,10 +1,8 @@
 import * as motion from "motion/react-client";
 import { useCallback, useRef, useState } from "react";
-import Slider from "./Slider";
 import Bubble from "../animation/Bubble";
 import Button from "../buttons/Button";
 import Header, { headerType } from "../typography/Header";
-import Image from "../image/Image";
 import ImageSlider from "./ImageSlider";
 
 const sliderVariants = {

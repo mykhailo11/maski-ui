@@ -15,7 +15,7 @@ const Announcement = () => {
     );
     return (
         <TitlePanel title="announcements" className="util-switch util-gap justify-evenly items-center">
-            <Image image={placeholder} className="lg:h-[calc(50vw-2*var(--util-spacing))] w-[calc(100vh-2*var(--util-spacing)-var(--util-title-size))]"/>
+            <Image image={placeholder} className="lg:h-[calc(50vw-2*var(--util-spacing))] w-[calc(90vh-2*var(--util-spacing)-var(--util-title-size))]"/>
             <div className="flex flex-col util-gap-sm items-center">
                 <Header type={headerType.header} label={announcement.title} />
                 <p>{announcement.description}</p>
