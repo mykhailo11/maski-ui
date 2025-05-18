@@ -13,12 +13,12 @@ const Footer = () => {
                 <a href={properties.social.facebook} target="_blank"><Facebook color="black" size={28} /></a>
                 <a href={properties.social.email} target="_blank"><Envelope color="black" size={28} /></a>
             </div>
-            <div className="grid grid-cols-5 place-items-center util-gap-sm">
-                <Link to="/"><div>{translator("home")}</div></Link>
-                <Link to="/theater"><div>{translator("theater")}</div></Link>
-                <Link to="/poster"><div>{translator("afiche")}</div></Link>
-                <Link to="/shows"><div>{translator("shows")}</div></Link>
-                <Link to="/reviews"><div>{translator("reviews")}</div></Link>
+            <div className="util-highlight grid grid-cols-5 place-items-center util-gap-sm">
+            <div><Link to="/">{translator("home")}</Link></div>
+                <div><Link to="/theater">{translator("theater")}</Link></div>
+                <div><Link to="/poster">{translator("afiche")}</Link></div>
+                <div><Link to="/shows">{translator("shows")}</Link></div>
+                <div><Link to="/reviews">{translator("reviews")}</Link></div>
             </div>
         </div>
     )

@@ -1,0 +1,7 @@
+apply plugin: "base"
+
+tasks.register("buildInterface", Exec) {
+    commandLine "/Users/m.tka.chuk/Software/node/bin/npm run build --prefix /Users/m.tka.chuk/Development/maski/interface"
+}
+
+assemble.dependsOn("buildInterface")

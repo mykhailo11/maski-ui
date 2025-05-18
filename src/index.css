@@ -8,7 +8,7 @@
   .util-spacing-b { @apply pb-10; }
   .util-spacing { @apply util-spacing-x util-spacing-y; }
   .util-spacing-t-sm { @apply pt-6; }
-  .util-spacing-sm { @apply p-6; }
+  .util-spacing-sm { @apply md:p-6 p-4; }
   .util-gap-sm { @apply gap-6; }
   .util-gap { @apply gap-10; }
   .util-gap-y { @apply gap-y-10; }
@@ -22,22 +22,22 @@
   .util-spacing-l-sm { @apply pl-6; }
   .util-spacing-t { @apply pt-10; }
   .util-spaced > *:not(:first-child) { @apply pl-10; }
+  .util-highlight > * { @apply hover:text-slate-500; }
 }
 
 @layer components {
   .comp-button { @apply border w-auto py-2 px-8 hover:bg-slate-400; }
   .comp-test { @apply h-40 bg-gray-200 rounded-sm; }
   .comp-input { @apply bg-slate-200 block box-border w-full py-2 px-8 rounded-full focus:outline-none focus:bg-slate-500 focus:text-white; }
-  .comp-textarea { @apply bg-slate-200 block box-border w-full py-2 px-8 rounded-lg focus:outline-none focus:bg-slate-500 focus:text-white; }
+  .comp-textarea { @apply bg-slate-200 block box-border w-full py-2 px-8 focus:outline-none focus:bg-slate-500 focus:text-white; }
   .comp-card { @apply util-spacing-sm border flex; }
   .comp-card-grid { @apply util-spacing-sm border grid; }
   .comp-header {
-    @apply z-50 bg-white border-b sticky top-0 util-gap-sm util-spacing-sm grid grid-cols-5 place-items-center;
+    @apply z-50 bg-white border-b sticky top-0 util-spacing-sm;
   }
   .comp-footer {
     @apply border-t util-spacing-sm util-gap-sm items-center flex flex-col;
   }
-  .comp-header > div, .comp-footer > div div { @apply hover:text-slate-500; }
 }
 
 :root {

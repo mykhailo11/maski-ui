@@ -73,7 +73,7 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
                     <motion.div className="justify-self-center flex flex-col justify-center items-center util-gap-sm">
                         {children}
                     </motion.div>
-                    <div className={`w-full flex-row self-end justify-center items-stretch lg:items-stretch flex util-gap-sm`}>
+                    <div className={`w-full flex-row self-end justify-center items-stretch lg:items-stretch flex flex-wrap util-gap-sm`}>
                         <Button className="text-nowrap" label={collapsed ? "see-more" : "collapse"} onClick={expandHandler} />
                         <Button className="text-nowrap" label="buy-tickets" />
                     </div>
