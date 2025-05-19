@@ -10,3 +10,8 @@ Currently, two official plugins are available:
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+
+
+## Figma
+
+https://www.figma.com/design/s8GKQ5uVfLnwfdb5LmQheJ/КНОПКИ--КАРТОЧКИ-САЙТ-МАСКИ?node-id=0-1&p=f&t=iATFblQMF96T4ZaU-0
