@@ -19,7 +19,7 @@ const contentVariants = {
         width: "100%"
     },
     collapsed: {
-        width: "70%"
+        width: "50%"
     }
 };
 
@@ -28,7 +28,7 @@ const extensionVariants = {
         width: 0
     },
     collapsed: {
-        width: "30%"
+        width: "48%"
     }
 }
 
@@ -42,42 +42,30 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
         },
         [collapsed, handler]
     );
-    const scrollHandler = useCallback(
+    const previewHandler = useCallback(
         () => {
             if (!collapsed) {
                 cardRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
             }
+
         },
         [collapsed]
     );
     return (
         <div ref={cardRef} className={`${containerClassName} comp-card w-full max-w-fit lg:max-w-[1000px] items-center flex-col lg:flex-row overflow-hidden`}>
-            <motion.div onAnimationComplete={scrollHandler} variants={sliderVariants} initial="collapsed" animate={collapsed ? "collapsed" : "expanded"}
+            <motion.div onAnimationComplete={previewHandler} variants={sliderVariants} initial="collapsed" animate={collapsed ? "collapsed" : "expanded"}
                 className="flex flex-col items-center justify-start lg:min-w-[30%] min-w-full">
                 <ImageSlider pictures={pictures}/>
                 <Bubble collapsed={collapsed}>
-                    <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col flex-wrap">
+                    <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col">
                         <Header label={references.label} type={headerType.subheader} />
-                        <div className="flex util-gap-sm">
+                        <motion.div layout="preserve-aspect" className="flex flex-wrap justify-center util-gap-sm">
                             {references.items}
-                        </div>
+                        </motion.div>
                     </div>
                 </Bubble>
             </motion.div>
             <div className="lg:w-[50%] lg:util-spacing-l lg:pt-0 util-spacing-t flex flex-row flex-nowrap self-stretch items-center flex-grow">
-                <motion.div layout="position" style={{ justifyContent: collapsed ? "center" : "space-between" }}
-                    variants={contentVariants}
-                    initial={"collapsed"}
-                    animate={collapsed ? "collapsed" : "expanded"}
-                    className={`flex-grow flex self-stretch flex-col flex-wrap items-center util-gap-sm`}>
-                    <motion.div className="justify-self-center flex flex-col justify-center items-center util-gap-sm">
-                        {children}
-                    </motion.div>
-                    <div className={`w-full flex-row self-end justify-center items-stretch lg:items-stretch flex flex-wrap util-gap-sm`}>
-                        <Button className="text-nowrap" label={collapsed ? "see-more" : "collapse"} onClick={expandHandler} />
-                        <Button className="text-nowrap" label="buy-tickets" />
-                    </div>
-                </motion.div>
                 {
                     extension !== null &&
                     <motion.div variants={extensionVariants} initial="collapsed" animate={collapsed ? "collapsed" : "expanded"}>
@@ -86,6 +74,20 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
                         </Bubble>
                     </motion.div>
                 }
+                <motion.div layout="" style={{ justifyContent: collapsed ? "center" : "space-between" }}
+                    variants={contentVariants}
+                    initial={"collapsed"}
+                    animate={collapsed ? "collapsed" : "expanded"}
+                    className={`flex-grow flex self-stretch flex-col flex-wrap items-center util-gap-sm`}>
+                    <motion.div className="justify-self-center flex flex-col justify-center items-center util-gap-sm">
+                        {children}
+                    </motion.div>
+                    <motion.div className={`w-full items-center self-end justify-center flex ${collapsed ? "flex-col" : "flex-row"} lg:flex-col util-gap-sm`}>
+                        <Button className="text-nowrap" label={collapsed ? "see-more" : "collapse"} onClick={expandHandler} />
+                        <Button className="text-nowrap" label="buy-tickets" />
+                    </motion.div>
+                </motion.div>
+                
             </div>
         </div>
     ); 

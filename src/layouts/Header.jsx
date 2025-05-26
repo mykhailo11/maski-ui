@@ -1,13 +1,12 @@
 import Image from "../components/image/Image";
-import useTranslator from "../hooks/useTranslator";
 import placeholder from "../assets/img-placeholder.svg";
 import { Link } from "react-router-dom";
 import { useCallback, useContext, useEffect, useRef } from "react";
 import LayoutContext from "./LayoutContext";
 import { List } from "react-bootstrap-icons";
+import Tab from "../components/buttons/Tab";
 
 const Header = () => {
-    const translator = useTranslator();
     const { setLayoutContext } = useContext(LayoutContext);
     const headerRef = useRef();
     useEffect(
@@ -25,59 +24,34 @@ const Header = () => {
         },
         []
     );
-    const drawerRef = useRef();
-    const toggleDrawer = useCallback(
-        () => {
-            if (drawerRef.current) {
-                drawerRef.current.checked = !drawerRef.current.checked
-            }
-        },
-        []
-    );
     return (
         <div ref={headerRef} className="comp-header">
-            <div className="util-highlight util-gap-sm w-full grid-cols-5 place-items-center md:grid hidden util-highlight">
-                <div className="uppercase text-2xl">
-                    <Link to="/theater">{translator("theater")}</Link>
-                </div>
-                <div className="uppercase text-2xl">
-                    <Link to="/poster">{translator("afiche")}</Link>
-                </div>
+            <div className="util-gap-sm w-full grid-cols-5 place-items-center md:grid hidden">
+                <Tab label="theater" link="/theater" />
+                <Tab label="afiche" link="/poster" />
                 <div>
-                    <Link to="/"><Image image={placeholder} className="w-16" /></Link>
+                    <Link to="/"><Image image="/img-logo.png" className="w-22" /></Link>
                 </div>
-                <div className="uppercase text-2xl">
-                    <Link to="/shows">{translator("shows")}</Link>
-                </div>
-                <div className="uppercase text-2xl">
-                    <Link to="reviews">{translator("reviews")}</Link>
-                </div>
+                <Tab label="shows" link="/shows" />
+                <Tab label="reviews" link="/reviews" />
             </div>
             <div className="flex md:hidden justify-between items-center">
                 <div>
-                    <Link to="/"><Image image={placeholder} className="w-16" /></Link>
+                    <Link to="/"><Image image="/img-logo.png" className="w-22" /></Link>
                 </div>
                 <div className="w-fit drawer">
-                    <input ref={drawerRef} id="my-drawer" type="checkbox" className="drawer-toggle" />
+                    <input id="menu-drawer" type="checkbox" className="drawer-toggle" />
                     <div className="drawer-content">
-                        <label htmlFor="my-drawer" className="drawer-button"><List color="black" size={28}/></label>
+                        <label htmlFor="menu-drawer" className="drawer-button"><List color="black" size={28}/></label>
                     </div>
                     <div className="drawer-side">
-                        <label htmlFor="my-drawer" aria-label="close sidebar" className="drawer-overlay"></label>
-                        <ul className="bg-white min-h-full w-80 util-spacing flex flex-col util-gap-sm util-highlight">
-                            <li onClick={toggleDrawer} className="uppercase text-2xl">
-                                <Link to="/theater">{translator("theater")}</Link>
-                            </li>
-                            <li onClick={toggleDrawer} className="uppercase text-2xl">
-                                <Link to="/poster">{translator("afiche")}</Link>
-                            </li>
-                            <li onClick={toggleDrawer} className="uppercase text-2xl">
-                                <Link to="/shows">{translator("shows")}</Link>
-                            </li>
-                            <li onClick={toggleDrawer} className="uppercase text-2xl">
-                                <Link to="reviews">{translator("reviews")}</Link>
-                            </li>
-                        </ul>
+                        <label htmlFor="menu-drawer" aria-label="close sidebar" className="drawer-overlay"></label>
+                        <div className="bg-white min-h-full w-80 util-spacing flex flex-col util-gap-sm">
+                            <Tab label="theater" link="/theater" />
+                            <Tab label="afiche" link="/poster" />
+                            <Tab label="shows" link="/shows" />
+                            <Tab label="reviews" link="/reviews" />
+                        </div>
                     </div>
                 </div>
             </div>

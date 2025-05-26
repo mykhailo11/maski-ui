@@ -5,12 +5,14 @@ const variants = {
     expanded: {
         opacity: 1,
         height: "auto",
-        width: "auto"
+        // width: "auto",
+        scale: 1
     },
     collapsed: {
         opacity: 0,
         height: 0,
-        width: 0
+        // width: 0,
+        scale: 0
     }
 };
 

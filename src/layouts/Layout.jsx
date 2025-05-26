@@ -9,7 +9,9 @@ const Layout = () => {
     return (
         <LayoutContext value={{ layoutContext, setLayoutContext }}>
             <Header />
-            <Outlet />
+            <div className="mt-[-0.5rem]">
+                <Outlet />
+            </div>
             <Footer />
         </LayoutContext>
     );

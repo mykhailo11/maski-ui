@@ -5,7 +5,7 @@ import Welcome from "./welcome/Welcome";
 
 const Home = () => {
     return (
-        <div className="divide-y">
+        <div className="">
             <Welcome/>
             <Announcement/>
             <Shows/>

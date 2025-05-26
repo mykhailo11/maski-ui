@@ -1,7 +1,7 @@
 import { useState } from "react";
 import TitlePanel from "../../../components/layout/TitlePanel";
 import placeholder from "../../../assets/img-placeholder.svg";
-import Button from "../../../components/buttons/Button";
+import Button, { buttonType } from "../../../components/buttons/Button";
 import Profile from "../../../components/image/Profile";
 import { Link } from "react-router-dom";
 
@@ -43,19 +43,20 @@ const Actors = () => {
     );
 
     return (
-        <TitlePanel title="actors" className="flex flex-col items-center util-gap">
+        <TitlePanel title="actors" titleClassName="text-white" containerClassName="comp-actors-home" className="flex flex-col items-center util-gap">
             <div className="w-full justify-center flex flex-wrap util-gap-md">
                 {
                     actors.map(
                         (item, index) => <Profile key={index}
                             containerClassName="basis-auto"
-                            pictureClassName="w-40"
+                            pictureClassName="w-40 border-2 border-[var(--clr-yellow)] shadow-[0_15px_15px_rgba(0,0,0,0.25)]"
+                            textClassName="text-white"
                             picture={item.picture}
                             title={item.fullName} />
                     )
                 }
             </div>
-            <Link to="/actors"><Button label="see-more" /></Link>
+            <Link to="/actors"><Button type={buttonType.yellow} label="see-more" /></Link>
         </TitlePanel>
     );
 };
