@@ -1,13 +1,13 @@
+import Tab from "../../../components/buttons/Tab";
 import Image from "../../../components/image/Image";
 import Header, { headerType } from "../../../components/typography/Header";
 
 const Show = ({ show }) => {
     return (
-        <div className="util-gap-sm w-full comp-card">
-            <Image image={show.logo} className="w-[40%]" />
-            <div className="flex flex-col util-gap-sm">
-                <Header label={show.title} type={headerType.subheader} />
-                <p>{show.description}</p>
+        <div className="w-full flex flex-col items-center">
+            <Image image={show.logo} className="w-[100%] rounded-2xl border-4 border-[var(--clr-yellow-200)]" />
+            <div className="mt-[-15px] text-white text-center bg-[var(--clr-red)] w-[95%] rounded-2xl util-spacing-tiny border-2 border-[var(--clr-yellow-200)]">
+                <Tab label={show.title} link={show.link} />
             </div>
         </div>
     )

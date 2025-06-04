@@ -1,7 +1,7 @@
 import useTranslator from "../../hooks/useTranslator";
 
 export const headerType = {
-    title: "text-8xl",
+    title: "text-7xl lg:text-9xl comp-caption",
     header: "text-6xl",
     subheader: "text-4xl"
 };

@@ -1,5 +1,6 @@
 import Profile from "../../components/image/Profile";
 import InfoCard from "../../components/layout/InfoCard";
+import Schedule from "../../components/semantic/Schedule";
 
 const Extension = ({ show }) => {
     return (
@@ -14,10 +15,9 @@ const Show = ({ show, extended }) => {
     return (
         <InfoCard data={{
             title: show.title,
-            short: show.description,
             expand: show.longDescription,
             pictures: [show.logo, show.logo],
-            extension: extended ? <Extension show={show}/> : null,
+            extension: extended ? <Schedule date={show.date} price={show.price} /> : null,
             references: {
                 items: show.actors,
                 label: "actors",

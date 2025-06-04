@@ -34,12 +34,18 @@ const Shows = () => {
                 title: "title",
                 description: "description",
                 logo: placeholder
+            },
+            {
+                id:3,
+                title: "title",
+                description: "description",
+                logo: placeholder
             }
         ]
     );
     return (
-        <TitlePanel title="shows" className="flex flex-col items-center util-gap">
-            <Carousel id="shows" containerClassName="w-full" itemClassName="w-full lg:max-w-[600px]" items={shows.map(item => <Show show={item} key={item.id} />)} />
+        <TitlePanel title="shows" titleClassName="text-[var(--clr-yellow)]" className="flex flex-col items-center util-gap" containerClassName="comp-shows-home">
+            <Carousel id="shows" containerClassName="w-full" itemClassName="w-full max-w-[300px]" items={shows.map(item => <Show show={item} key={item.id} />)} />
             <Link to="/shows"><Button label="see-more" /></Link>
         </TitlePanel>
     );

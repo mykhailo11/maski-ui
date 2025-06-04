@@ -6,11 +6,11 @@ const Carousel = ({ items, containerClassName, itemClassName, rate = 0.5 }) => {
     const { scrollerRef, scroller } = useScroller({ fraction: rate, min: 100.0 });
     return (
         <div className="w-full flex flex-row util-gap-sm">
-            <img src={arrowLeft} className="self-center size-12 lg:block hidden" onClick={() => scroller(-1)} />
-            <div className={`${containerClassName} util-switch util-gap-sm items-center carousel`} ref={scrollerRef}>
+            <img src={arrowLeft} className="self-center size-12 lg:block hidden rounded-full bg-[var(--clr-red)]" onClick={() => scroller(-1)} />
+            <div className={`${containerClassName} flex justify-center lg:flex-nowrap flex-wrap util-gap-sm items-center carousel`} ref={scrollerRef}>
                 {items.map((item, index) => <div className={`${itemClassName} carousel-item`} key={index}>{item}</div>)}
             </div>
-            <img src={arrowRight} className="self-center size-12 lg:block hidden" onClick={() => scroller(1)} />
+            <img src={arrowRight} className="self-center size-12 lg:block hidden rounded-full bg-[var(--clr-red)]" onClick={() => scroller(1)} />
         </div>
     )
 };
