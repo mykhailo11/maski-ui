@@ -1,7 +1,7 @@
 import * as motion from "motion/react-client";
 import { useCallback, useRef, useState } from "react";
 import Bubble from "../animation/Bubble";
-import Button from "../buttons/Button";
+import Button, { buttonType } from "../buttons/Button";
 import Header, { headerType } from "../typography/Header";
 import ImageSlider from "./ImageSlider";
 
@@ -59,9 +59,9 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
                 <Bubble collapsed={collapsed}>
                     <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col">
                         <Header label={references.label} type={headerType.subheader} />
-                        <motion.div layout="preserve-aspect" className="flex flex-wrap justify-center util-gap-sm">
+                        <div className="flex flex-wrap justify-center util-gap-sm">
                             {references.items}
-                        </motion.div>
+                        </div>
                     </div>
                 </Bubble>
             </motion.div>
@@ -83,8 +83,8 @@ const ExpandCard = ({ containerClassName, pictures, references, extension = null
                         {children}
                     </motion.div>
                     <motion.div className={`w-full items-center self-end justify-center flex ${collapsed ? "flex-col" : "flex-row"} lg:flex-col util-gap-sm`}>
-                        <Button className="text-nowrap" label={collapsed ? "see-more" : "collapse"} onClick={expandHandler} />
                         <Button className="text-nowrap" label="buy-tickets" />
+                        <Button className="text-nowrap" type={buttonType.yellow} label={collapsed ? "see-more" : "collapse"} onClick={expandHandler} />
                     </motion.div>
                 </motion.div>
                 

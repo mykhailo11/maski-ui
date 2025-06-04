@@ -41,8 +41,14 @@
     @apply z-50 bg-[var(--clr-yellow)] rounded-b-lg border-b-[rgba(26,26,26,20%)] border-b-[1px] shadow-[0_0_15px_rgba(0,0,0,0.15)] sticky top-0 util-spacing-sm;
   }
   .comp-footer {
-    @apply border-t util-spacing-sm util-gap-sm items-center flex flex-col;
+    @apply util-spacing-sm util-gap-sm grid lg:grid-cols-4 justify-items-center grid-cols-2;
+    background: linear-gradient(to right, var(--clr-black-80), var(--clr-black-90), var(--clr-black-80));
   }
+
+  .comp-footer .icons > * {
+    @apply p-3 rounded-full bg-[var(--clr-red)];
+  }
+
   .comp-caption {
     font-family: "Oswald", sans-serif;
     font-weight: 700;
@@ -59,7 +65,7 @@
   .comp-actors-home {
     background: linear-gradient(180deg, var(--clr-red-200) 22%, var(--clr-red) 60%, var(--clr-red) 70%);
   }
-  p { @apply font-semibold text-xl; }
+  p, .comp-text-block { @apply font-semibold text-xl; }
 }
 
 :root {
@@ -75,6 +81,8 @@
   --clr-red-200: #5F0A0A;
   --clr-grey-lighten: #FDFDFD;
   --clr-grey-normal: #DAD8D8;
+  --clr-black-80: #1A1A1A;
+  --clr-black-90: #322D2D;
   --clr-black-100: #131313;
   --clr-black-400: #2B2A2A;
   --clr-black-500: #2F2B2B;

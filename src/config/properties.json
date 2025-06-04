@@ -4,5 +4,12 @@
         "instagram": "https://www.instagram.com/theater.maski",
         "facebook": "https://www.facebook.com/maskitheater",
         "email": "mailto:newmaski.office@gmail.com"
+    },
+    "contacts": {
+        "phone": "+38(048)723-63-16",
+        "address": {
+            "title": "вулиця Ольгіївська, 23, Одеса, Одеська область, 65029",
+            "link": "https://maps.app.goo.gl/cagN6dTgBDywNDAw7"
+        }
     }
 }

@@ -15,7 +15,6 @@ const Show = ({ show, extended }) => {
     return (
         <InfoCard data={{
             title: show.title,
-            short: show.description,
             expand: show.longDescription,
             pictures: [show.logo, show.logo],
             extension: extended ? <Schedule date={show.date} price={show.price} /> : null,
