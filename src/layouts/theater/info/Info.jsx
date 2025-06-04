@@ -1,7 +1,8 @@
 import { useState } from "react";
-import ImageSlider from "../../../components/layout/ImageSlider";
 import TitlePanel from "../../../components/layout/TitlePanel";
 import placeholder from "../../../assets/img-placeholder.svg";
+import Image from "../../../components/image/Image";
+import Header, { headerType } from "../../../components/typography/Header";
 
 const Info = () => {
     const [info, setInfo] = useState(
@@ -11,10 +12,12 @@ const Info = () => {
         }
     );
     return (
-        <TitlePanel title="theater" className="grid grid-cols-1 util-gap-md grid-rows-[repeat(3, auto)] lg:grid-rows-[repeat(2, auto)] lg:grid-cols-[500px_auto]" containerClassName="min-h-screen">
-            <ImageSlider pictures={info.pictures} />
-            <div className="lg:row-span-2 order-first lg:order-none">{info.info}</div>
-            <ImageSlider pictures={info.pictures} wrapperClassName="" />
+        <TitlePanel title="theater" className="util-gap-md flex flex-col items-center" containerClassName="min-h-screen">
+            <Image image={placeholder} className="comp-framed-img w-full max-w-[800px]" />
+            <div>{info.info}</div>
+            <Header label="restaurant" type={headerType.title} className="text-black text-center" />
+            <div>{info.info}</div>
+            <Image image={placeholder} className="comp-framed-img w-full max-w-[800px]" />
         </TitlePanel>
     );
 };

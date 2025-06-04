@@ -8,40 +8,24 @@ const Videography = () => {
         [
             {
                 title: "title",
-                picture: placeholder,
-                attributes: {
-                    genre: "genre",
-                    director: "director"
-                }
+                picture: placeholder
             },
             {
                 title: "title",
-                picture: placeholder,
-                attributes: {
-                    genre: "genre",
-                    director: "director"
-                }
+                picture: placeholder
             },
             {
                 title: "title",
-                picture: placeholder,
-                attributes: {
-                    genre: "genre",
-                    director: "director"
-                }
+                picture: placeholder
             },
             {
                 title: "title",
-                picture: placeholder,
-                attributes: {
-                    genre: "genre",
-                    director: "director"
-                }
+                picture: placeholder
             },
         ]
     );
     return (
-        <TitlePanel title="videography" className="flex justify-center flex-wrap util-gap-sm">
+        <TitlePanel title="videography" titleClassName="text-[var(--clr-red)]" className="flex justify-center flex-wrap util-gap">
             {videography.map(item => <Entry entry={item}/>)}
         </TitlePanel>
     );

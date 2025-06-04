@@ -3,7 +3,7 @@ import Videography from "./videography/Videography";
 
 const Theater = () => {
     return (
-        <div className="divide-y">
+        <div className="comp-theater">
             <Info/>
             <Videography/>
         </div>

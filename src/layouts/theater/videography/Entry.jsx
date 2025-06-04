@@ -5,11 +5,11 @@ import useTranslator from "../../../hooks/useTranslator";
 const Entry = ({ entry }) => {
     const translator = useTranslator();
     return (
-        <div className="flex-grow basis-[50%] min-w-min max-w-[400px] comp-card flex-col items-center util-gap-sm">
+        <div className="flex flex-grow basis-[50%] min-w-min max-w-[400px] flex-col items-center util-gap-sm">
             <Image image={entry.picture} className="w-full object-cover aspect-[3/2]"/>
-            <Header label={entry.title} type={headerType.subheader} />
+            <div className="comp-text-block">{translator(entry.title)}</div>
             {
-                Object.entries(entry.attributes).map(
+                entry.attributes && Object.entries(entry.attributes).map(
                     ([key, value]) => <div>
                         <span className="font-bold">{translator(key)}: </span>
                         {value}
