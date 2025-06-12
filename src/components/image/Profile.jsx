@@ -5,7 +5,7 @@ const Profile = ({ containerClassName, pictureClassName, textClassName, picture,
     return (
         <div className={`${containerClassName} flex flex-col items-center util-gap-sm`}>
             <Image image={picture} className={`${pictureClassName} ${round ? "rounded-full" : ""}`} />
-            <div className={textClassName}><Tab label={title} link={link} /></div>
+            { title &&  <div className={textClassName}><Tab label={title} link={link} /></div>}
         </div>
     );
 };

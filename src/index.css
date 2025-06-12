@@ -8,10 +8,11 @@
   .util-spacing-x { @apply px-10; }
   .util-spacing-y { @apply py-10; }
   .util-spacing-b { @apply pb-10; }
-  .util-spacing { @apply util-spacing-x util-spacing-y; }
+  .util-spacing { @apply md:util-spacing-x md:util-spacing-y px-6 py-6; }
   .util-spacing-tiny { @apply p-3; }
   .util-spacing-t-sm { @apply pt-6; }
   .util-spacing-sm { @apply md:p-6 p-4; }
+  .util-spacing-x-sm { @apply md:px-6 px-4 }
   .util-gap-tiny { @apply gap-2; }
   .util-gap-sm { @apply gap-6; }
   .util-gap { @apply gap-10; }
@@ -26,17 +27,39 @@
   .util-spacing-l-sm { @apply pl-6; }
   .util-spacing-t { @apply pt-10; }
   .util-spaced > *:not(:first-child) { @apply pl-10; }
-  .util-highlight > * { @apply hover:text-slate-500; }
+  .util-highlight > * { @apply hover:text-[var(--clr-red)]; }
   .util-side-shadow { text-shadow: 6px 4px 4px rgb(0 0 0 / 25%); }
+  .util-expand-top { @apply grid grid-rows-[1fr] transition-all duration-300; }
+  .util-expand-top.collapsed { @apply grid-rows-[0fr] transition-all duration-300; }
+  .util-expand-side { @apply grid grid-cols-[1fr] transition-all duration-300; }
+  .util-expand-side.collapsed { @apply grid-cols-[0fr] transition-all duration-300; }
 }
 
 @layer components {
-  .comp-button { @apply w-auto py-3 px-10 rounded-xl uppercase text-2xl font-semibold; }
+  .comp-button { @apply w-auto py-3 lg:px-10 px-5 rounded-xl uppercase text-lg font-semibold; }
   .comp-test { @apply h-40 bg-gray-200 rounded-sm; }
-  .comp-input { @apply bg-slate-200 block box-border w-full py-2 px-8 rounded-full focus:outline-none focus:bg-slate-500 focus:text-white; }
-  .comp-textarea { @apply bg-slate-200 block box-border w-full py-2 px-8 focus:outline-none focus:bg-slate-500 focus:text-white; }
+  .comp-input { @apply block box-border w-full py-2 px-8 focus:outline-none focus:bg-slate-500 focus:text-white; }
+  .comp-textarea { @apply block box-border w-full py-2 px-8 focus:outline-none focus:bg-slate-500 focus:text-white; }
   .comp-card { @apply util-spacing-sm border flex; }
+  .comp-card-show { 
+    @apply border-[rgba(26,26,26,30%)] rounded-3xl shadow-[0_4px_4px_rgba(0,0,0,0.25)];
+    background: linear-gradient(to right, var(--clr-grey-lighten) 0%, rgba(231,231,231,0.5) 50%, var(--clr-grey-lighten) 100%);
+  }
+  .comp-card-show-catalogue {
+    @apply border-[rgba(253,253,253,60%)] rounded-3xl shadow-[0_4px_4px_rgba(26,26,26,0.25)];
+    background: linear-gradient(to right, var(--clr-black-100) 22%, var(--clr-black-400) 50%, var(--clr-black-400) 100%);
+  }
+  .comp-card-actor { 
+    @apply border-[rgba(253,253,253,60%)] rounded-3xl shadow-[0_4px_4px_rgba(26,26,26,0.25)];
+    background: linear-gradient(to right, var(--clr-red) 0%, var(--clr-red-200) 10%, var(--clr-red) 100%);
+  }
   .comp-card-grid { @apply util-spacing-sm border grid; }
+  .comp-review-form {
+    @apply bg-[var(--clr-yellow)] border-0 rounded-xl;
+  }
+  .comp-reviews {
+    background: linear-gradient(var(--clr-grey-lighten) 0%, #E7E7E7 50%, var(--clr-grey-lighten) 100%);
+  }
   .comp-header {
     @apply z-50 bg-[var(--clr-yellow)] rounded-b-lg border-b-[rgba(26,26,26,20%)] border-b-[1px] shadow-[0_0_15px_rgba(0,0,0,0.15)] sticky top-0 util-spacing-sm;
   }
@@ -68,8 +91,16 @@
   .comp-theater {
     background: linear-gradient(180deg, var(--clr-yellow) 0%, var(--clr-yellow-darken) 50%, var(--clr-yellow) 100%);
   }
+  .comp-shows {
+    background: radial-gradient(var(--clr-black-100) 50%, var(--clr-black-80) 100%);
+  }
+  .comp-actors {
+    background: linear-gradient(var(--clr-red-200) 0%, var(--clr-red) 50%, var(--clr-red) 100%);
+  }
   .comp-framed-img { @apply border-[10px] border-white shadow-[0_4px_4px_rgba(0,0,0,0.25)]; }
+  .comp-yellow-brd { @apply border-2 border-[var(--clr-yellow)]; }
   p, .comp-text-block { @apply font-semibold text-xl; }
+  .comp-review { @apply border-[rgba(26,26,26,0.3)] rounded-xl; }
 }
 
 :root {

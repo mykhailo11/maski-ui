@@ -9,6 +9,7 @@ import Shows from './layouts/shows/Shows.jsx';
 import Actors from './layouts/actors/Actors.jsx';
 import Theater from './layouts/theater/Theater.jsx';
 import Reviews from './layouts/reviews/Reviews.jsx';
+import Test from './layouts/Test.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -16,11 +17,12 @@ createRoot(document.getElementById('root')).render(
       <Routes>
         <Route path='/' element={<Layout/>}>
           <Route path='' element={<Home/>}/>
-          <Route path='shows' element={<Shows extended={false} title="shows"/>}/>
-          <Route path='poster' element={<Shows extended={true} title="poster"/>}/>
+          <Route path='shows' element={<Shows itemTitleClassName="text-[var(--clr-yellow)]" itemClassName="text-white comp-card-show-catalogue" titleClassName="text-white" extended={false} title="shows" containerClassName="comp-shows"/>}/>
+          <Route path='poster' element={<Shows itemClassName="comp-card-show" extended={true} title="poster"/>}/>
           <Route path='actors' element={<Actors />}/>
           <Route path='theater' element={<Theater />}/>
           <Route path='reviews' element={<Reviews/>} />
+          <Route path='test' element={<Test/>} />
         </Route>
       </Routes>
     </BrowserRouter>

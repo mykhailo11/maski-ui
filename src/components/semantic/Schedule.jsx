@@ -3,9 +3,9 @@ import useTranslator from "../../hooks/useTranslator";
 export const scheduleScale = {
     small: {
         gap: "util-gap-tiny",
-        date: "text-4xl aspect-square w-16 pt-4",
-        caption: "text-2xl",
-        smallCaption: "text-xl"
+        date: "text-2xl w-10 pt-3 lg:text-4xl aspect-square lg:w-16 lg:pt-4",
+        caption: "text-xl lg:text-2xl",
+        smallCaption: "text-lg lg:text-xl"
     },
     large: {
         gap: "util-gap-sm",

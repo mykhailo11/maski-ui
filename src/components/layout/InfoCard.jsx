@@ -5,7 +5,7 @@ import Header, { headerType } from "../typography/Header";
 import Dissolve from "../animation/Dissolve";
 
 
-const InfoCard = ({ data }) => {
+const InfoCard = ({ data, containerClassName, titleClassName, sliderClassName }) => {
     const [collapsed, setCollapsed] = useState(true);
     const contentProvider = useCallback(
         () => collapsed ? data.short : data.expand,
@@ -20,14 +20,14 @@ const InfoCard = ({ data }) => {
         []
     );
     return (
-        <ExpandCard pictures={data.pictures}
+        <ExpandCard sliderClassName={sliderClassName} containerClassName={containerClassName} pictures={data.pictures}
             extension={data.extension}
             references={{
                 label: data.references.label,
                 items: data.references.items.map((item, index) => data.references.mapper(item, index))
             }}
             handler={collapseHanlder}>
-            <Header label={data.title} type={headerType.subheader} />
+            <Header className={titleClassName} label={data.title} type={headerType.header} />
             <Dissolve controller={dissolveController} />
         </ExpandCard>
     ); 

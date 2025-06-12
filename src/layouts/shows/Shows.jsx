@@ -3,7 +3,7 @@ import placeholder from "../../assets/img-placeholder.svg";
 import Show from "./Show";
 import { useState } from "react";
 
-const Shows = ({ title, extended }) => {
+const Shows = ({ title, extended, containerClassName, titleClassName, itemClassName, itemTitleClassName, sliderClassName }) => {
     // for testing purposes
     const [shows, setShows] = useState(
         [
@@ -126,8 +126,8 @@ const Shows = ({ title, extended }) => {
         ]
     );
     return (
-        <TitlePanel title={title} className="flex flex-wrap lg:flex-col justify-center items-start lg:items-center util-gap w-full" containerClassName="min-h-screen">
-            {shows.map((item, index) => <Show extended={extended} key={index} show={item} />)}
+        <TitlePanel titleClassName={titleClassName} title={title} className="flex flex-wrap lg:flex-col justify-center items-start lg:items-center util-gap w-full" containerClassName={`min-h-screen ${containerClassName}`}>
+            {shows.map((item, index) => <Show sliderClassName={sliderClassName} titleClassName={itemTitleClassName} itemClassName={itemClassName} extended={extended} key={index} show={item} />)}
         </TitlePanel>
     )
 };

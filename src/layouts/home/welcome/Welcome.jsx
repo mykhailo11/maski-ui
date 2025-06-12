@@ -17,7 +17,7 @@ const Welcome = () => {
                 <p>{translator("welcome.theater-description")}</p>
                 <Link to="/theater"><Button label="see-more"/></Link>
             </div>
-            <Image image="/teatr-group.png" className="h-[30vh] lg:h-[calc(80vh-60px)] lg:w-[calc(100vh-2*var(--util-spacing))]"/>
+            <Image image="/teatr-group.png" className="w-[80vw] md:w-[60vw] lg:w-[40vw]"/>
         </div>
     );
 }
