@@ -67,7 +67,7 @@ const ExpandCard2 = ({
         [collapsed]
     );
     return (
-        <div ref={blockRef} className={`${containerClassName} flex flex-col md:flex-row`}>
+        <div className={`${containerClassName} flex flex-col md:flex-row`}>
             <motion.div
                 className="hidden md:block self-start overflow-hidden"
                 variants={previewVariants}
@@ -116,7 +116,7 @@ const ExpandCard2 = ({
                 </motion.div>
                 <AnimatePresence>
                     {!collapsed && (
-                        <motion.div
+                        <motion.div ref={blockRef}
                             variants={heightVariants}
                             initial="collapsed"
                             animate="expanded"

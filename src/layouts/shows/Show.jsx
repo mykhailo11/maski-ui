@@ -52,7 +52,7 @@ const LongContent = ({ show, collapsed, setCollapsed }) => {
     return (
         <div className="flex justify-between flex-col h-full">
             <p className="util-spacing-t-sm">{show.longDescription}</p>
-            <div className="grid grid-cols-2 util-gap-sm util-spacing-t-sm">
+            <div className="grid grid-cols-1 md:grid-cols-2 util-gap-sm util-spacing-t-sm">
                 <Actions collapsed={collapsed} setCollapsed={setCollapsed}/>
             </div>
         </div>

@@ -3,14 +3,14 @@ import useTranslator from "../../hooks/useTranslator";
 export const scheduleScale = {
     small: {
         gap: "util-gap-tiny",
-        date: "text-2xl w-10 pt-3 lg:text-4xl aspect-square lg:w-16 lg:pt-4",
+        date: "text-xl w-10 pt-3 lg:text-3xl aspect-square lg:w-16 lg:pt-5",
         caption: "text-xl lg:text-2xl",
         smallCaption: "text-lg lg:text-xl"
     },
     large: {
         gap: "util-gap-sm",
-        date: "text-8xl aspect-square w-40 pt-10",
-        caption: "text-6xl",
+        date: "text-6xl aspect-square w-28 pt-8",
+        caption: "text-4xl",
         smallCaption: "text-4xl"
     }
 }
@@ -27,7 +27,7 @@ const Schedule = (
     return (
         <div className={`w-fit flex-wrap flex justify-center util-gap-sm ${className}`}>
             <div className="items-center flex-grow basis-[fit] flex flex-col util-gap-tiny">
-                <div className={`${scale?.date} text-center font-bold bg-[url('/calendar.png')] bg-contain bg-center bg-no-repeat flex justify-center items-center`}>
+                <div className={`${scale?.date} text-center font-bold bg-[url('/calendar-2.svg')] bg-contain bg-center bg-no-repeat flex justify-center items-center`}>
                     <div>{date?.getDate()}</div>
                 </div>
                 <div className={`${scale?.caption} text-nowrap font-bold text-center uppercase`}>

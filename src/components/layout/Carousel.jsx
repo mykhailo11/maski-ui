@@ -7,7 +7,7 @@ const Carousel = ({ items, containerClassName, itemClassName, rate = 0.5 }) => {
     return (
         <div className="w-full flex flex-row util-gap-sm">
             <img src={arrowLeft} className="self-center size-12 lg:block hidden rounded-full bg-[var(--clr-red)]" onClick={() => scroller(-1)} />
-            <div className={`${containerClassName} flex justify-center lg:flex-nowrap flex-wrap util-gap-sm items-center carousel`} ref={scrollerRef}>
+            <div className={`${containerClassName} lg:justify-start justify-center flex lg:flex-nowrap flex-wrap util-gap-sm items-center carousel`} ref={scrollerRef}>
                 {items.map((item, index) => <div className={`${itemClassName} carousel-item`} key={index}>{item}</div>)}
             </div>
             <img src={arrowRight} className="self-center size-12 lg:block hidden rounded-full bg-[var(--clr-red)]" onClick={() => scroller(1)} />

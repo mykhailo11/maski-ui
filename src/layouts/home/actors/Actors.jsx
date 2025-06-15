@@ -49,7 +49,7 @@ const Actors = () => {
                     actors.map(
                         (item, index) => <Profile key={index}
                             containerClassName="basis-auto"
-                            pictureClassName="w-40 comp-yellow-brd shadow-[0_15px_15px_rgba(0,0,0,0.25)]"
+                            pictureClassName="w-28 lg:w-40 comp-yellow-brd shadow-[0_15px_15px_rgba(0,0,0,0.25)]"
                             textClassName="text-white"
                             picture={item.picture}
                             title={item.fullName} />
