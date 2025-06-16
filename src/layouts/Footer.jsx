@@ -9,7 +9,7 @@ const Footer = () => {
     const translator = useTranslator();
     return (
         <div className="comp-footer">
-            <Image image="/img-footer-logo.png" className="aspect-square self-center h-[12rem]" />
+            <Image image={`${properties.path.images}/img-footer-logo.png`} className="aspect-square self-center h-[12rem]" />
             <div className="flex flex-col util-gap-sm items-center">
                 <Tab label="sectors" className="text-[var(--clr-yellow)]" />
                 <div className="util-highlight flex flex-col text-white util-gap-tiny items-center comp-text-block">

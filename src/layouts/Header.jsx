@@ -1,10 +1,10 @@
 import Image from "../components/image/Image";
-import placeholder from "../assets/img-placeholder.svg";
 import { Link } from "react-router-dom";
-import { useCallback, useContext, useEffect, useRef, useState } from "react";
+import { useContext, useEffect, useRef, useState } from "react";
 import LayoutContext from "./LayoutContext";
 import { List } from "react-bootstrap-icons";
 import Tab from "../components/buttons/Tab";
+import properties from "../config/properties.json";
 
 const Header = () => {
     const { setLayoutContext } = useContext(LayoutContext);
@@ -31,14 +31,14 @@ const Header = () => {
                 <Tab label="theater" link="/theater" />
                 <Tab label="afiche" link="/poster" />
                 <div>
-                    <Link to="/"><Image image="/img-logo.png" className="w-22" /></Link>
+                    <Link to="/"><Image image={`${properties.path.images}/img-logo.png`} className="w-22" /></Link>
                 </div>
                 <Tab label="shows" link="/shows" />
                 <Tab label="reviews" link="/reviews" />
             </div>
             <div className="flex md:hidden justify-between items-center">
                 <div>
-                    <Link to="/"><Image image="/img-logo.png" className="w-22" /></Link>
+                    <Link to="/"><Image image={`${properties.path.images}/img-logo.png`} className="w-22" /></Link>
                 </div>
                 <div className="w-fit drawer">
                     <input id="menu-drawer" type="checkbox" className="drawer-toggle" checked={menuOpen} onChange={() => setMenuOpen(!menuOpen)} />

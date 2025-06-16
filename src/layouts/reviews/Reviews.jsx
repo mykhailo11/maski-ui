@@ -4,6 +4,7 @@ import Input from "../../components/input/Input";
 import TitlePanel from "../../components/layout/TitlePanel";
 import Header, { headerType } from "../../components/typography/Header";
 import Entry from "./Entry";
+import properties from "../../config/properties.json";
 
 const Reviews = () => {
     // for testing purposes
@@ -38,7 +39,7 @@ const Reviews = () => {
     );
     return (
         <TitlePanel title="reviews" className="flex flex-row flex-wrap util-gap items-start justify-center" containerClassName="comp-reviews">
-            <div className="bg-[url('/logo.png')] bg-contain bg-no-repeat bg-center w-full flex justify-center util-spacing-b">
+            <div style={{ backgroundImage: `url('${properties.path.images}/logo.png')` }} className="bg-contain bg-no-repeat bg-center w-full flex justify-center util-spacing-b">
                 <div className="w-full max-w-[500px] comp-card-grid comp-review-form grid-cols-[repeat(2, auto)] grid-rows-[repeat(5, auto)] util-gap-sm">
                     <Header label="review" type={headerType.header} className="text-center col-span-2 w-full" />
                     <Input className="col-span-2" type="text" name="fullName" value="" placeholder="full-name" />

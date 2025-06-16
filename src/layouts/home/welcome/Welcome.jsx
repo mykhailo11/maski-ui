@@ -6,6 +6,7 @@ import Image from "../../../components/image/Image";
 import { Link } from "react-router-dom";
 import { useContext } from "react";
 import LayoutContext from "../../LayoutContext";
+import properties from "../../../config/properties.json";
 
 const Welcome = () => {
     const translator = useTranslator();
@@ -17,7 +18,7 @@ const Welcome = () => {
                 <p>{translator("welcome.theater-description")}</p>
                 <Link to="/theater"><Button label="see-more"/></Link>
             </div>
-            <Image image="/teatr-group.png" className="w-[80vw] md:w-[60vw] lg:w-[40vw]"/>
+            <Image image={`${properties.path.images}/teatr-group.png`} className="w-[80vw] md:w-[60vw] lg:w-[40vw]"/>
         </div>
     );
 }

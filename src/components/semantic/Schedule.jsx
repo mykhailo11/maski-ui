@@ -1,4 +1,5 @@
 import useTranslator from "../../hooks/useTranslator";
+import properties from "../../config/properties.json";
 
 export const scheduleScale = {
     small: {
@@ -27,7 +28,7 @@ const Schedule = (
     return (
         <div className={`w-fit flex-wrap flex justify-center util-gap-sm ${className}`}>
             <div className="items-center flex-grow basis-[fit] flex flex-col util-gap-tiny">
-                <div className={`${scale?.date} text-center font-bold bg-[url('/calendar-2.svg')] bg-contain bg-center bg-no-repeat flex justify-center items-center`}>
+                <div style={{ backgroundImage: `url('${properties.path.images}/calendar-2.svg')` }} className={`${scale?.date} text-center font-bold bg-contain bg-center bg-no-repeat flex justify-center items-center`}>
                     <div>{date?.getDate()}</div>
                 </div>
                 <div className={`${scale?.caption} text-nowrap font-bold text-center uppercase`}>
@@ -36,11 +37,11 @@ const Schedule = (
             </div>
             <div className={`flex flex-col justify-center ${scale?.gap}`}>
                 <div className={`flex items-center ${scale?.gap}`}>
-                    <img src="/perfomance-time.png" width="35" height="35" />
+                    <img src={`${properties.path.images}/perfomance-time.png`} width="35" height="35" />
                     <div className={`${scale?.caption} font-bold text-nowrap`}>{date?.toLocaleTimeString().split(" ")[0]}</div>
                 </div>
                 <div className={`flex items-center ${scale?.gap}`}>
-                    <img src="/perfomance-price.png" width="35" height="35" />
+                    <img src={`${properties.path.images}/perfomance-price.png`} width="35" height="35" />
                     <div className={`${scale?.smallCaption} text-nowrap font-bold`}>{price}</div>
                 </div>
             </div>

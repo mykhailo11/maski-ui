@@ -1,4 +1,9 @@
 {
+    "path": {
+        "images": "/images",
+        "css": "/css",
+        "js": "/js"
+    },
     "social": {
         "tiktok": "https://www.tiktok.com/@maskishooow",
         "instagram": "https://www.instagram.com/theater.maski",
