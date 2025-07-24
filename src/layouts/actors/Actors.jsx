@@ -24,7 +24,7 @@ const actorMapping = (actors) => actors.map(
 );
 
 const Actors = () => {
-    const data = useDataFetch("http://localhost:8000/api/actors", actorMapping);
+    const data = useDataFetch("/api/actors", actorMapping);
     useScrollDeferred(data.loaded, [data.collection]);
 
     return (
