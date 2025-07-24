@@ -4,7 +4,7 @@ import Image from "./Image";
 const Profile = ({ containerClassName, pictureClassName, textClassName, picture, title, link, round = true }) => {
     return (
         <div className={`${containerClassName} flex flex-col items-center util-gap-sm`}>
-            <Image image={picture} className={`${pictureClassName} ${round ? "rounded-full" : ""}`} />
+            <Image image={picture} className={`${pictureClassName} aspect-square ${round ? "rounded-full" : ""}`} />
             { title &&  <div className={textClassName}><Tab label={title} link={link} /></div>}
         </div>
     );

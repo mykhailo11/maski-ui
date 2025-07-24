@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 
-const useDataFetch = (url) => {
+const useDataFetch = (url, mapping) => {
     const [state, setState] = useState(
         {
             loaded: false,
@@ -9,9 +9,10 @@ const useDataFetch = (url) => {
     );
     useEffect(
         () => {
+            console.log("fetched")
             fetch(`${url}?page=-1&size=-1`)
                 .then(response => response.json())
-                .then(data => setState((state) => ({  loaded: true, collection: data })))
+                .then(data => setState({ loaded: true, collection: mapping?.(data) ?? data }))
         },
         []
     );

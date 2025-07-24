@@ -99,6 +99,7 @@
   }
   .comp-framed-img { @apply border-[10px] border-white shadow-[0_4px_4px_rgba(0,0,0,0.25)]; }
   .comp-yellow-brd { @apply border-2 border-[var(--clr-yellow)]; }
+  .comp-white-brd { @apply border-2 border-white; }
   p, .comp-text-block { @apply font-semibold; }
   .comp-review { @apply border-[rgba(26,26,26,0.3)] rounded-xl; }
 }

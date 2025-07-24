@@ -32,6 +32,7 @@ const References = ({ show }) => {
                             textClassName="text-nowrap"
                             pictureClassName="w-20 comp-yellow-brd"
                             picture={item.picture}
+                            link={`/actors#actor${item.id}`}
                         />
                     )
                 }
@@ -68,6 +69,7 @@ const Show = ({ show, extended, itemClassName, titleClassName, sliderClassName }
     const [collapsed, setCollapsed] = useState(true);
     return (
         <ExpandCard2
+            id={`show${show.id}`}
             collapsed={collapsed}
             containerClassName={`w-full max-w-[1000px] comp-card comp-card-show ${itemClassName}`}
             contentClassName="util-spacing-x-sm"

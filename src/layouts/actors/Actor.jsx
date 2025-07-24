@@ -5,7 +5,7 @@ import Header, { headerType } from "../../components/typography/Header";
 import ImageSlider from "../../components/layout/ImageSlider";
 import Button, { buttonType } from "../../components/buttons/Button";
 
-const Preview = ({actor}) => (<ImageSlider pictures={[actor.picture, actor.picture]} />);
+const Preview = ({actor}) => (<ImageSlider pictures={actor.previews} />);
 
 const Actions = ({ collapsed, setCollapsed }) => {
     return (
@@ -36,7 +36,9 @@ const References = ({ actor }) => {
                         (item, index) => <Profile
                             key={index}
                             textClassName="text-white text-nowrap"
-                            pictureClassName="w-20"
+                            pictureClassName="w-20 comp-white-brd"
+                            title={item.title}
+                            link={`/shows#show${item.id}`}
                             picture={item.picture}
                             round={false}
                         />
@@ -51,6 +53,7 @@ const Actor = ({ actor }) => {
     const [collapsed, setCollapsed] = useState(true);
     return (
         <ExpandCard2
+            id={`actor${actor.id}`}
             collapsed={collapsed}
             containerClassName={`w-full max-w-[1000px] text-white comp-card comp-card-actor`}
             contentClassName="util-spacing-x-sm"
