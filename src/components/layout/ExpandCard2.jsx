@@ -45,6 +45,7 @@ const heightVariants = {
 };
 
 const ExpandCard2 = ({
+    id,
     containerClassName="",
     contentClassName="",
     preview=(<></>),
@@ -67,7 +68,7 @@ const ExpandCard2 = ({
         [collapsed]
     );
     return (
-        <div className={`${containerClassName} flex flex-col md:flex-row`}>
+        <div id={id} className={`${containerClassName} flex flex-col md:flex-row`}>
             <motion.div
                 className={`hidden md:block justify-center ${collapsed ? 'self-center' : 'self-start'}`}
                 variants={previewVariants}
