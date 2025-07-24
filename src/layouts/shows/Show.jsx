@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Button, { buttonType } from "../../components/buttons/Button";
 import Profile from "../../components/image/Profile";
 import ExpandCard2 from "../../components/layout/ExpandCard2";
@@ -41,10 +41,14 @@ const References = ({ show }) => {
 };
 
 const Actions = ({ collapsed, setCollapsed, show }) => {
+    const collapse = useCallback(
+        () => setCollapsed(!collapsed),
+        [collapsed]
+    );
     return (
         <>
             <Button className="text-nowrap" label="buy-tickets" link={show?.link} />
-            <Button className="text-nowrap" type={buttonType.yellow} label={collapsed ? "see-more" : "collapse"} onClick={() => setCollapsed(!collapsed)} />
+            <Button className="text-nowrap" type={buttonType.yellow} label={collapsed ? "see-more" : "collapse"} onClick={collapse} />
         </>
     )
 };

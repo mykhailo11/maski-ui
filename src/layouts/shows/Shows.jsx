@@ -3,6 +3,8 @@ import placeholder from "../../assets/img-placeholder.svg";
 import Show from "./Show";
 import { act, useEffect, useState } from "react";
 import useDataFetch from "../../hooks/useDataFetch";
+import useTranslator from "../../hooks/useTranslator";
+import Loading from "../../components/semantic/Loading";
 
 const showMapping = (data) => data.map(
     item => ({
@@ -11,7 +13,7 @@ const showMapping = (data) => data.map(
         description: item.shortDescription,
         longDescription: item.description,
         previews: item.previews ? Object.values(item.previews).map(picture => `data:image/png;base64,${picture}`) : [placeholder],
-        link: item.afiches
+        link: item.afiches && item.afiches.length ? item.afiches[0].checkoutLink : '',
         actors: item.actors?.map(
             actor => ({
                 id: actor.id,
@@ -32,8 +34,9 @@ const aficheMapping = (data) => data.map(
 const Shows = ({ title, extended, containerClassName, titleClassName, itemClassName, itemTitleClassName, sliderClassName }) => {
     const state = useDataFetch("http://localhost:8000/api/shows");
     const [collection, setCollection] = useState(state.collection);
+    const translator = useTranslator();
     useEffect(
-        () => {setCollection(showMapping(state.collection)); console.log("collection changed")},
+        () => setCollection(showMapping(state.collection)),
         [state]
     );
     
@@ -160,7 +163,11 @@ const Shows = ({ title, extended, containerClassName, titleClassName, itemClassN
     // );
     return (
         <TitlePanel titleClassName={titleClassName} title={title} className="flex flex-wrap lg:flex-col justify-center items-start lg:items-center util-gap w-full" containerClassName={`min-h-screen ${containerClassName}`}>
-            {collection.map((item, index) => <Show sliderClassName={sliderClassName} titleClassName={itemTitleClassName} itemClassName={itemClassName} extended={extended} key={index} show={item} />)}
+            <Loading className="text-white" loaded={state.loaded}>
+                {
+                    collection.map((item, index) => <Show sliderClassName={sliderClassName} titleClassName={itemTitleClassName} itemClassName={itemClassName} extended={extended} key={index} show={item} />)
+                }
+            </Loading>
         </TitlePanel>
     )
 };
