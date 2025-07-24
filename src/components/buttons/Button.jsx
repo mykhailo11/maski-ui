@@ -1,3 +1,4 @@
+import { a } from "motion/react-client";
 import useTranslator from "../../hooks/useTranslator";
 
 export const buttonType = {
@@ -5,10 +6,10 @@ export const buttonType = {
     yellow: "bg-[var(--clr-yellow)] text-black hover:bg-white border border-[var(--clr-yellow)] hover:text-[var(--clr-yellow)]"
 };
 
-const Button = ({ label, onClick, className, type }) => {
+const Button = ({ label, onClick, className, type, link, blank = true }) => {
     const translator = useTranslator();
     return (
-        <button className={`${className} ${type ?? buttonType.default} comp-button`} onClick={onClick}>{translator(label)}</button>
+        <a className="block" target={blank ? '_blank' : '_self'} href={link}><button className={`${className} ${type ?? buttonType.default} comp-button w-full`} onClick={onClick}>{translator(label)}</button></a>
     );
 }
 

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import Button, { buttonType } from "../../components/buttons/Button";
 import Profile from "../../components/image/Profile";
 import ExpandCard2 from "../../components/layout/ExpandCard2";
@@ -17,7 +17,7 @@ const Extension = ({ show, extended }) => {
     );
 };
 
-const Preview = ({show, sliderClassName}) => (<ImageSlider pictures={[show.logo, show.logo]} wrapperClassName={`${sliderClassName}`} />);
+const Preview = ({show, sliderClassName}) => (<ImageSlider pictures={show.previews} wrapperClassName={`${sliderClassName}`} />);
 
 const References = ({ show }) => {
     return (
@@ -28,6 +28,7 @@ const References = ({ show }) => {
                     show.actors.map(
                         (item, index) => <Profile
                             key={index}
+                            title={item.fullName}
                             textClassName="text-nowrap"
                             pictureClassName="w-20 comp-yellow-brd"
                             picture={item.picture}
@@ -39,11 +40,15 @@ const References = ({ show }) => {
     );
 };
 
-const Actions = ({ collapsed, setCollapsed }) => {
+const Actions = ({ collapsed, setCollapsed, show }) => {
+    const collapse = useCallback(
+        () => setCollapsed(!collapsed),
+        [collapsed]
+    );
     return (
         <>
-            <Button className="text-nowrap" label="buy-tickets" />
-            <Button className="text-nowrap" type={buttonType.yellow} label={collapsed ? "see-more" : "collapse"} onClick={() => setCollapsed(!collapsed)} />
+            <Button className="text-nowrap" label="buy-tickets" link={show?.link} />
+            <Button className="text-nowrap" type={buttonType.yellow} label={collapsed ? "see-more" : "collapse"} onClick={collapse} />
         </>
     )
 };
@@ -53,7 +58,7 @@ const LongContent = ({ show, collapsed, setCollapsed }) => {
         <div className="flex justify-between flex-col h-full">
             <p className="util-spacing-t-sm">{show.longDescription}</p>
             <div className="grid grid-cols-1 md:grid-cols-2 util-gap-sm util-spacing-t-sm">
-                <Actions collapsed={collapsed} setCollapsed={setCollapsed}/>
+                <Actions show={show} collapsed={collapsed} setCollapsed={setCollapsed}/>
             </div>
         </div>
     );
@@ -73,7 +78,7 @@ const Show = ({ show, extended, itemClassName, titleClassName, sliderClassName }
             preview={<Preview show={show} sliderClassName={sliderClassName} />}>
             {collapsed && (
                 <div className="flex flex-col items-stretch justify-center util-gap-sm md:pt-0 util-spacing-t-sm">
-                    <Actions collapsed={collapsed} setCollapsed={setCollapsed} />
+                    <Actions show={show} collapsed={collapsed} setCollapsed={setCollapsed} />
                 </div>
             )}
         </ExpandCard2>

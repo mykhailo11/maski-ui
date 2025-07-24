@@ -12,7 +12,7 @@ const previewVariants = {
     },
     expanded: {
         minWidth: "40%",
-        width: "40%"
+        width: "40%",
     }
 };
 
@@ -32,7 +32,7 @@ const heightVariants = {
     collapsed: {
         height: 0, 
         scale: 0,
-        opacity: 0
+        opacity: 0,
     },
     expanded: {
         height: "auto",
@@ -60,7 +60,7 @@ const ExpandCard2 = ({
     const scrollHandler = useCallback(
         () => {
             if (!collapsed) {
-                blockRef.current?.scrollIntoView({ block: "center", behavior: "smooth" });
+                blockRef.current?.scrollIntoView({ block: "start", behavior: "smooth" });
             }
 
         },
@@ -69,23 +69,27 @@ const ExpandCard2 = ({
     return (
         <div className={`${containerClassName} flex flex-col md:flex-row`}>
             <motion.div
-                className="hidden md:block self-start overflow-hidden"
+                className={`hidden md:block justify-center ${collapsed ? 'self-center' : 'self-start'}`}
                 variants={previewVariants}
                 initial="collapsed"
                 animate={collapsed ? "collapsed" : "expanded"}>
                 {preview}
-                <AnimatePresence>
-                    {!collapsed && (
-                        <motion.div
-                            layout="preserve-aspect"
-                            variants={referencesVariants}
-                            initial="collapsed"
-                            animate="expanded"
-                            exit="collapsed">
-                            {references}
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                {/* strange bug with animation not being performed */}
+                <div>
+                    <AnimatePresence>
+                        {!collapsed && (
+                            <motion.div
+                                layout="preserve-aspect"
+                                variants={referencesVariants}
+                                initial="collapsed"
+                                animate="expanded"
+                                className="overflow-hidden"
+                                exit="collapsed">
+                                {references}
+                            </motion.div>
+                        )}
+                    </AnimatePresence>
+                </div>
             </motion.div>
 
             <div className="block md:hidden overflow-hidden">
@@ -104,24 +108,24 @@ const ExpandCard2 = ({
                 </AnimatePresence>
             </div>
 
-            <div className={`${contentClassName} items-center md:items-start flex-grow flex flex-col ${collapsed ? "justify-center" : ""}`}>
+            <div ref={blockRef} className={`${contentClassName} items-center md:items-start flex-grow flex flex-col ${collapsed ? "justify-center" : ""}`}>
                 {title}
                 <motion.div
                     onAnimationComplete={() => scrollOnExpand && scrollHandler()}
                     variants={heightVariants}
                     initial="expanded"
                     animate={collapsed ? "expanded" : "collapsed"}
-                    className="overflow-hidden">
+                    className="overflow-hidden text-ellipsis">
                     {shortContent}
                 </motion.div>
                 <AnimatePresence>
                     {!collapsed && (
-                        <motion.div ref={blockRef}
+                        <motion.div
                             variants={heightVariants}
                             initial="collapsed"
                             animate="expanded"
                             exit="collapsed"
-                            className="overflow-hidden flex-grow">
+                            className="overflow-hidden flex-grow w-full">
                             {longContent}
                         </motion.div>
                     )}
