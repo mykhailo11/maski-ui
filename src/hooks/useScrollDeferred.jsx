@@ -5,10 +5,8 @@ const useScrollDeferred = (loaded, dependencies = []) => {
     const { hash } = useLocation();
     useEffect(
         () => {
-            console.log(loaded);
-            if (loaded) {
-                hash && document.querySelector(hash)?.scrollIntoView({ block: "center", behavior: "smooth" });
-            }
+            loaded && hash && document.querySelector(hash)
+                ?.scrollIntoView({ block: "center", behavior: "smooth" });
         },
         [hash, loaded, ...dependencies]
     )

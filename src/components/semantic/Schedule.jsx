@@ -20,6 +20,7 @@ const Schedule = (
     { 
         className,
         date,
+        time,
         price,
         scale = scheduleScale.small,
     }
@@ -38,7 +39,7 @@ const Schedule = (
             <div className={`flex flex-col justify-center ${scale?.gap}`}>
                 <div className={`flex items-center ${scale?.gap}`}>
                     <img src={`${properties.path.images}/perfomance-time.png`} width="35" height="35" />
-                    <div className={`${scale?.caption} font-bold text-nowrap`}>{date?.toLocaleTimeString().split(" ")[0]}</div>
+                    <div className={`${scale?.caption} font-bold text-nowrap`}>{time ?? date?.toTimeString().split(" ")[0]}</div>
                 </div>
                 <div className={`flex items-center ${scale?.gap}`}>
                     <img src={`${properties.path.images}/perfomance-price.png`} width="35" height="35" />

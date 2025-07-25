@@ -27,13 +27,28 @@ const showMapping = (data) => data.map(
 
 const aficheMapping = (data) => data.map(
     item => ({
-
+        id: item.id,
+        title: item.show.title,
+        description: item.show.shortDescription,
+        longDescription: item.show.description,
+        previews: filesMapping(item.show.previews, placeholder),
+        date: new Date(item.schedule),
+        time: item.time,
+        price: item.price,
+        actors: item.show.actor?.map(
+            actor => ({
+                id: actor.id,
+                fullName: actor.fullName,
+                description: actor.shortDescription,
+                picture: filesMapping(actor.previews, placeholder)[0]
+            })
+        ) ?? []
     })
 );
 
 const Shows = ({ title, extended, containerClassName, titleClassName, itemClassName, itemTitleClassName, sliderClassName }) => {
     // change to relative link
-    const data = useDataFetch("http://localhost:8000/api/shows", showMapping);
+    const data = useDataFetch(extended ? "http://localhost:8000/api/afiches" : "/api/shows", extended ? aficheMapping : showMapping);
     useScrollDeferred(data.loaded, [data.collection]);
     // // for testing purposes
     // const [shows, setShows] = useState(

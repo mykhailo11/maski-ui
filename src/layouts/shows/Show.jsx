@@ -10,7 +10,7 @@ const Extension = ({ show, extended }) => {
     return (
         <>
             {extended ?
-                <Schedule className="util-spacing-t-sm" date={show.date} price={show.price} /> :
+                <Schedule className="util-spacing-t-sm" date={show.date} time={show.time} price={show.price} /> :
                 <p className="util-spacing-t-sm">{show.description}</p>
             }
         </>
