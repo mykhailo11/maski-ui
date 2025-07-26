@@ -27,7 +27,7 @@
   .util-spacing-l-sm { @apply pl-6; }
   .util-spacing-t { @apply pt-10; }
   .util-spaced > *:not(:first-child) { @apply pl-10; }
-  .util-highlight > * { @apply hover:text-[var(--clr-red)]; }
+  .util-highlight > * { @apply hover:text-[var(--clr-red-200)]; }
   .util-side-shadow { text-shadow: 6px 4px 4px rgb(0 0 0 / 25%); }
   .util-expand-top { @apply grid grid-rows-[1fr] transition-all duration-300; }
   .util-expand-top.collapsed { @apply grid-rows-[0fr] transition-all duration-300; }

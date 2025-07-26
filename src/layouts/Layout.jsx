@@ -1,11 +1,22 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import LayoutContext from "./LayoutContext";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Footer from "./Footer";
 
 const Layout = () => {
     const [layoutContext, setLayoutContext] = useState({});
+    const path = useLocation();
+    useEffect(
+        () => {
+            window.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "smooth",
+            });
+        },
+        [path]
+    )
     return (
         <LayoutContext value={{ layoutContext, setLayoutContext }}>
             <Header />
