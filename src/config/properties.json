@@ -19,5 +19,6 @@
     },
     "captcha": {
         "siteKey": "6LcEdIgrAAAAAK69ddYX4dL5YDahCEDIrIMRLhKy"
-    }
+    },
+    "timeout": 5000
 }

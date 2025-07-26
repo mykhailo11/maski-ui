@@ -69,6 +69,7 @@ export const api = {
                 date: new Date(item.schedule),
                 time: item.time,
                 price: item.price,
+                link: item.checkoutLink,
                 actors: item.show.actor?.map(
                     actor => ({
                         id: actor.id,
@@ -79,7 +80,8 @@ export const api = {
                 ) ?? []
             })
         ),
-        endpoint: "/api/afiches"
+        endpoint: "/api/afiches",
+        identifiers: "/api/afiches/identifiers"
     },
 
     reviews: {

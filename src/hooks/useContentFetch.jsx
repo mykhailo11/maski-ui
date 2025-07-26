@@ -5,7 +5,6 @@ const useContentFetch = (entityGroup) => {
     const [state, setState] = useState({ loaded: false });
     useEffect(
         () => {
-            console.log("some")
             setState({ loaded: false });
             api.documents.getContent(entityGroup)
                 .then(content => setState({ loaded: true, content }))
