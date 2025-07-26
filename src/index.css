@@ -36,7 +36,7 @@
 }
 
 @layer components {
-  .comp-button { @apply w-auto py-3 lg:px-10 px-5 rounded-xl uppercase text-lg font-semibold; }
+  .comp-button { @apply w-auto py-3 lg:px-10 px-5 rounded-xl uppercase text-lg font-semibold disabled:opacity-50; }
   .comp-test { @apply h-40 bg-gray-200 rounded-sm; }
   .comp-input { @apply block box-border w-full py-2 px-8 focus:outline-none focus:bg-slate-500 focus:text-white; }
   .comp-textarea { @apply block box-border w-full py-2 px-8 focus:outline-none focus:bg-slate-500 focus:text-white; }
