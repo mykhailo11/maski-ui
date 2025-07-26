@@ -6,15 +6,22 @@ import Header, { headerType } from "../../components/typography/Header";
 import Entry from "./Entry";
 import properties from "../../config/properties.json";
 import ReCAPTCHA from "react-google-recaptcha";
+import useDataFetch from "../../hooks/useDataFetch";
+import { api } from "../../service/Service";
+import useScrollDeferred from "../../hooks/useScrollDeferred";
+import Loading from "../../components/layout/Loading";
 
 const Reviews = () => {
+    const data = useDataFetch(api.reviews.endpoint, api.reviews.mapping);
+    useScrollDeferred(data.loaded, [data.collection]);
     // for testing purposes
     const [reviews, setReviews] = useState(
         [
             {
                 id: 0,
                 fullName: "name name",
-                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
+                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?",
+                adminComment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
             },
             {
                 id: 0,
@@ -24,7 +31,8 @@ const Reviews = () => {
             {
                 id: 0,
                 fullName: "name name",
-                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
+                comment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?",
+                adminComment: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Nihil excepturi recusandae delectus officia a tempora?"
             },
             {
                 id: 0,
@@ -54,7 +62,9 @@ const Reviews = () => {
                     <Button label="submit" className="w-min" />
                 </div>
             </div>
-            {reviews.map((item, index) => <Entry key={index} review={item} />)}
+            <Loading loaded={data.loaded}>
+                {data.collection.map((item, index) => <Entry key={index} review={item} />)}
+            </Loading>
         </TitlePanel>
     )
 };
