@@ -26,7 +26,6 @@ const actorMapping = (actors) => actors.map(
 const Actors = () => {
     const data = useDataFetch("/api/actors", actorMapping);
     useScrollDeferred(data.loaded, [data.collection]);
-
     return (
         <TitlePanel titleClassName="text-[var(--clr-yellow)]" title="actors" className="flex flex-wrap lg:flex-col justify-center items-start lg:items-center util-gap w-full" containerClassName="min-h-screen comp-actors">
             <Loading className="text-white" loaded={data.loaded}>

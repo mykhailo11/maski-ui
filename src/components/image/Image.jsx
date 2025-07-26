@@ -1,6 +1,6 @@
 const Image = ({ image, className, style }) => {
     return (
-        <img src={image} className={`block ${className}`} style={style}/>
+        <img src={image} key={image} className={`block ${className}`} style={style} alt="picture"/>
     );
 };
 
