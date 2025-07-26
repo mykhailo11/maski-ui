@@ -3,6 +3,19 @@ import placeholder from "../assets/img-placeholder.svg";
 
 export const api = {
 
+    documents: {
+        getContent: async (entityGroup) => {
+            const response = await fetch(`/api/documents/download/content/${entityGroup}`);
+            if (response.ok) {
+                return await response.text();
+            }
+            return "[missing data]"
+        },
+        getPreview: (entityGroup) => {
+            return `/api/documents/download/preview/${entityGroup}`;
+        },
+    },
+
     actors: {
         mapping: (actors) => actors.map(
             item => ({

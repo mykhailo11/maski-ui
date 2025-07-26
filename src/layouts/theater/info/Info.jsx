@@ -1,23 +1,25 @@
-import { useState } from "react";
 import TitlePanel from "../../../components/layout/TitlePanel";
-import placeholder from "../../../assets/img-placeholder.svg";
 import Image from "../../../components/image/Image";
 import Header, { headerType } from "../../../components/typography/Header";
+import { api } from "../../../service/Service";
+import useContentFetch from "../../../hooks/useContentFetch";
+import Loading from "../../../components/layout/Loading";
 
 const Info = () => {
-    const [info, setInfo] = useState(
-        {
-            info: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Quis odio recusandae eligendi deleniti, fugit aliquam nobis fugiat tempore voluptatum aut atque, nesciunt assumenda veniam quo maiores omnis eveniet possimus. Aperiam consequuntur, similique ad autem dolores perspiciatis in accusamus assumenda illum ea vero dicta ab consequatur eaque, hic nihil obcaecati? Consectetur, enim aliquid quia maiores porro minus similique illum! Nesciunt, ipsum veritatis odio nulla culpa quidem animi, voluptatibus laudantium et accusamus aliquam fugit? Alias itaque ipsa cum in eum magnam dignissimos eos fuga, unde, assumenda tempore? Nostrum iure ipsam delectus voluptatem nam reiciendis facilis, minima dolor autem eos, porro, quas aliquid. Temporibus perferendis error sed inventore hic deserunt nihil, omnis delectus vero pariatur, numquam corporis saepe sunt, neque repudiandae quas facere ipsa porro. Ducimus officia voluptatem repellat error facilis quam accusamus quod? Ea, explicabo ipsum optio maxime excepturi ad quod mollitia consectetur tempore accusamus rerum officia, ut suscipit officiis. Id laboriosam provident illo at eligendi perspiciatis! Nobis voluptatibus nisi eligendi error reiciendis. Ratione aspernatur numquam sed ipsa nemo eos mollitia, vitae aperiam quo, cum deserunt exercitationem possimus expedita labore, ullam similique sit unde a ex quas! Impedit, laudantium nulla ipsam at qui quibusdam in magnam numquam nisi eum ducimus neque autem mollitia iste consequatur vitae. Aspernatur exercitationem quo ipsa natus ad incidunt. Quis ipsum aspernatur consectetur enim exercitationem dignissimos, sunt temporibus dolore quo dicta in cupiditate alias hic debitis suscipit reiciendis sequi veniam. Consectetur libero sapiente maiores reiciendis accusantium expedita, unde odit placeat similique labore non iure eligendi nisi nihil assumenda praesentium dolore harum voluptatibus modi dicta est aperiam sint, quibusdam repellat! Quaerat explicabo neque qui eius asperiores consequatur consectetur nostrum, pariatur aliquam. Dicta, vel quos cum voluptatum aliquam voluptas? Illum, itaque. Ullam, eaque non esse suscipit quae odit eius deleniti explicabo provident officiis dolorem inventore perferendis, earum quo dolor voluptatibus libero et tenetur maiores minima sapiente! Error, non numquam ipsa optio voluptatibus quo quidem eligendi quod repellat perspiciatis labore ducimus alias neque amet architecto beatae vitae, consectetur, rem commodi unde quis. Laudantium pariatur obcaecati exercitationem fugit doloribus nam! Autem rem nesciunt asperiores distinctio commodi animi dignissimos blanditiis, repellendus at omnis ab quisquam nisi. Ducimus alias sequi veritatis velit aperiam architecto! Veniam assumenda consequuntur unde neque ducimus distinctio libero consequatur vero accusamus dolorum aliquam recusandae aspernatur at quam voluptatem dicta placeat, eum doloribus iusto nam praesentium porro! Eius dicta earum veniam incidunt, mollitia animi doloribus sapiente reiciendis, laboriosam cupiditate beatae magnam quo libero dolorum vitae odio? Laudantium perferendis aut maxime quibusdam illum officia architecto vel nesciunt commodi quasi optio magni, accusamus, repellendus sapiente. Facilis fuga atque vero rem? Magni sequi aut dolores amet, optio impedit est ipsa tenetur eum, sint officiis iusto earum! Deserunt commodi, ad ipsa illum odit dolor totam praesentium! Dolore, tempora? Consequatur quibusdam fugiat facere quis quae, reiciendis officiis sit asperiores quaerat deserunt molestiae, aspernatur reprehenderit recusandae. Cum esse a perspiciatis illum doloribus eius velit maxime harum molestias. Incidunt obcaecati fugiat excepturi, minima illo quos repudiandae similique architecto explicabo tempora quas perferendis amet dolores, labore inventore voluptate ut.",
-            pictures: [placeholder, placeholder, placeholder]
-        }
-    );
+    const theater = useContentFetch("theater");
+    const restaurant = useContentFetch("restaurant");
+
     return (
         <TitlePanel title="theater" className="util-gap-md flex flex-col items-center" containerClassName="min-h-screen">
-            <Image image={placeholder} className="comp-framed-img w-full max-w-[800px]" />
-            <div>{info.info}</div>
+            <Image image={api.documents.getPreview("theater")} className="comp-framed-img w-full max-w-[800px]" />
+            <Loading loaded={theater.loaded}>
+                <div>{theater.content}</div>
+            </Loading>
             <Header label="restaurant" type={headerType.title} className="text-black text-center" />
-            <div>{info.info}</div>
-            <Image image={placeholder} className="comp-framed-img w-full max-w-[800px]" />
+            <Loading loaded={restaurant.loaded}>
+                <div>{restaurant.content}</div>
+            </Loading>
+            <Image image={api.documents.getPreview("restaurant")} className="comp-framed-img w-full max-w-[800px]" />
         </TitlePanel>
     );
 };
