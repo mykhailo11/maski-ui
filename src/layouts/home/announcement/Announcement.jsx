@@ -37,7 +37,7 @@ const Announcement = () => {
                     <Schedule date={afiche.item?.date} time={afiche.item?.time} price={afiche.item?.price} scale={scheduleScale.large} />
                 </div>
             </motion.div>
-            <Link className="self-center" to="/poster"><Button label="affiche" /></Link>
+            <Link className="self-center" to="/poster"><Button label="afiche-tickets" /></Link>
         </TitlePanel>
     )
 };
