@@ -12,13 +12,13 @@ const Welcome = () => {
     const translator = useTranslator();
     const { layoutContext } = useContext(LayoutContext);
     return (
-        <div style={{ minHeight: `calc(100vh - ${layoutContext.headerHeight}px + 0.5rem + 100px)` }} className="comp-welcome w-full util-spacing util-switch items-center justify-center util-gap">
+        <div style={{ minHeight: `calc(100vh - ${layoutContext.headerHeight}px + 100px)` }} className="comp-welcome w-full util-spacing util-switch items-center justify-center util-gap">
             <div className="items-center lg:items-start flex flex-col util-gap-sm">
                 <Header className="util-side-shadow text-[var(--clr-red)] lg:text-start text-center" label="theater-title" type={headerType.title}/>
                 <p>{translator("welcome.theater-description")}</p>
                 <Link to="/theater"><Button label="see-more"/></Link>
             </div>
-            <Image image={`${properties.path.images}/teatr-group.png`} className="w-[80vw] md:w-[60vw] lg:w-[40vw]"/>
+            <Image image={`${properties.path.images}/teatr-group.png`} className="pb-[60px] w-[80vw] md:w-[60vw] lg:w-[40vw]"/>
         </div>
     );
 }

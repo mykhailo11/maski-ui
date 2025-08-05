@@ -22,7 +22,7 @@ const Preview = ({show, sliderClassName}) => (<ImageSlider pictures={show.previe
 const References = ({ show }) => {
     return (
         <>
-            {show.actors?.length && <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col">
+            {show.actors?.length > 0 && <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col">
                 <Header label="actors" type={headerType.subheader} />
                 <div className="flex flex-wrap justify-center util-gap-sm">
                     {
