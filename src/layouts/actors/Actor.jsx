@@ -28,24 +28,26 @@ const LongContent = ({ actor, collapsed, setCollapsed }) => {
 
 const References = ({ actor }) => {
     return (
-        <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col">
-            <Header className="text-center text-[var(--clr-yellow)]" label="shows" type={headerType.subheader} />
-            <div className="flex flex-wrap justify-center util-gap-sm">
-                {
-                    actor.shows.map(
-                        (item, index) => <Profile
-                            key={index}
-                            textClassName="text-white text-nowrap"
-                            pictureClassName="w-20 comp-white-brd"
-                            title={item.title}
-                            link={`/shows#show${item.id}`}
-                            picture={item.picture}
-                            round={false}
-                        />
-                    )
-                }
-            </div>
-        </div>
+        <>
+            {actor.shows?.length && <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col">
+                <Header className="text-center text-[var(--clr-yellow)]" label="shows" type={headerType.subheader} />
+                <div className="flex flex-wrap justify-center util-gap-sm">
+                    {
+                        actor.shows.map(
+                            (item, index) => <Profile
+                                key={index}
+                                textClassName="text-white text-nowrap"
+                                pictureClassName="w-20 comp-white-brd"
+                                title={item.title}
+                                link={`/shows#show${item.id}`}
+                                picture={item.picture}
+                                round={false}
+                            />
+                        )
+                    }
+                </div>
+            </div>}
+        </>
     );
 };
 

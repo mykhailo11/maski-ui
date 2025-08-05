@@ -21,23 +21,25 @@ const Preview = ({show, sliderClassName}) => (<ImageSlider pictures={show.previe
 
 const References = ({ show }) => {
     return (
-        <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col">
-            <Header label="actors" type={headerType.subheader} />
-            <div className="flex flex-wrap justify-center util-gap-sm">
-                {
-                    show.actors.map(
-                        (item, index) => <Profile
-                            key={index}
-                            title={item.fullName}
-                            textClassName="text-nowrap"
-                            pictureClassName="w-20 comp-yellow-brd"
-                            picture={item.picture}
-                            link={`/actors#actor${item.id}`}
-                        />
-                    )
-                }
-            </div>
-        </div>
+        <>
+            {show.actors?.length && <div className="util-spacing-t-sm flex items-center util-gap-sm flex-col">
+                <Header label="actors" type={headerType.subheader} />
+                <div className="flex flex-wrap justify-center util-gap-sm">
+                    {
+                        show.actors.map(
+                            (item, index) => <Profile
+                                key={index}
+                                title={item.fullName}
+                                textClassName="text-nowrap"
+                                pictureClassName="w-20 comp-yellow-brd"
+                                picture={item.picture}
+                                link={`/actors#actor${item.id}`}
+                            />
+                        )
+                    }
+                </div>
+            </div>}
+        </>
     );
 };
 
