@@ -10,6 +10,7 @@ import Actors from './layouts/actors/Actors.jsx';
 import Theater from './layouts/theater/Theater.jsx';
 import Reviews from './layouts/reviews/Reviews.jsx';
 import Test from './layouts/Test.jsx';
+import Partners from './layouts/partners/Partners.jsx';
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
@@ -23,6 +24,7 @@ createRoot(document.getElementById('root')).render(
           <Route path='theater' element={<Theater />}/>
           <Route path='reviews' element={<Reviews/>} />
           <Route path='test' element={<Test/>} />
+          <Route path='partners' element={<Partners/>}/>
         </Route>
       </Routes>
     </BrowserRouter>
