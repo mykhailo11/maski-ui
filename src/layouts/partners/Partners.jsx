@@ -14,7 +14,7 @@ const Partners = () => {
                     data.collection.map(
                         item => (
                             <div className="flex flex-col items-center util-gap-sm w-[calc(20%-2.5rem)] min-w-[200px]" key={item.id}>
-                                <Image image={item.image} className="aspect-[3/2] w-full object-cover" />
+                                <Image image={item.images?.[0]} className="aspect-[3/2] w-full object-cover" />
                                 <a className={item.link ? 'util-highlight' : ''} href={item.link}><Header className="text-center" type={headerType.subheader} label={item.title}/></a>
                             </div>
                         )
