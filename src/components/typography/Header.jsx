@@ -1,9 +1,9 @@
 import useTranslator from "../../hooks/useTranslator";
 
 export const headerType = {
-    title: "text-7xl lg:text-9xl comp-caption",
-    header: "text-6xl",
-    subheader: "text-4xl"
+    title: "text-7xl comp-caption",
+    header: "text-4xl",
+    subheader: "text-3xl"
 };
 
 const Header = ({ label, type, className }) => {
