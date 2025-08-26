@@ -29,9 +29,8 @@ const References = ({ show }) => {
                         show.actors.map(
                             (item, index) => <Profile
                                 key={index}
-                                title={item.fullName}
-                                textClassName="text-nowrap"
-                                pictureClassName="w-20 comp-yellow-brd"
+                                textClassName="text-nowrap text-sm"
+                                pictureClassName="w-20 aspect-square comp-yellow-brd"
                                 picture={item.picture}
                                 link={`/actors#actor${item.id}`}
                             />
@@ -73,7 +72,7 @@ const Show = ({ show, extended, itemClassName, titleClassName, sliderClassName }
         <ExpandCard2
             id={`show${show.id}`}
             collapsed={collapsed}
-            containerClassName={`w-full max-w-[1000px] comp-card comp-card-show ${itemClassName}`}
+            containerClassName={`w-full max-w-[1200px] comp-card comp-card-show ${itemClassName}`}
             contentClassName="util-spacing-x-sm"
             title={<Header className={`${titleClassName} md:pt-0 util-spacing-t-sm`} label={show.title} type={headerType.header} />}
             shortContent={<Extension show={show} extended={extended} />}

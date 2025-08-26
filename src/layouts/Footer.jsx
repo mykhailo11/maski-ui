@@ -11,7 +11,7 @@ const Footer = () => {
         <div className="comp-footer">
             <Image image={`${properties.path.images}/img-footer-logo.png`} className="aspect-square self-center h-[12rem]" />
             <div className="flex flex-col util-gap-sm items-center">
-                <Tab label="sectors" className="text-[var(--clr-yellow)]" />
+                <Tab label="sectors" className="text-center text-[var(--clr-yellow)]" />
                 <div className="util-highlight flex flex-col text-white util-gap-tiny items-center comp-text-block">
                     <div><Link to="/">{translator("home")}</Link></div>
                     <div><Link to="/theater">{translator("theater")}</Link></div>
@@ -21,14 +21,14 @@ const Footer = () => {
                 </div>
             </div>
             <div className="flex flex-col util-gap-sm util-gap-sm items-center">
-                <Tab label="contacts" className="text-[var(--clr-yellow)]" />
+                <Tab label="contacts" className="text-center text-[var(--clr-yellow)]" />
                 <div className="util-highlight flex flex-col text-white util-gap-tiny items-center text-center comp-text-block">
                     <div><a href={properties.contacts.address.link} className="text-wrap" target="_blank">{properties.contacts.address.title}</a></div>
                     <div><a href={`tel:${properties.contacts.phone}`} target="_blank">{properties.contacts.phone}</a></div>
                 </div>
             </div>
             <div className="flex flex-col util-gap-sm items-center">
-                <Tab label="social-media" className="text-[var(--clr-yellow)]" />
+                <Tab label="social-media" className="text-center text-[var(--clr-yellow)]" />
                 <div className="icons grid grid-cols-2 util-gap-sm">
                     <a href={properties.social.tiktok} target="_blank"><Tiktok color="white" size={28} /></a>
                     <a href={properties.social.instagram} target="_blank"><Instagram color="white" size={28} /></a>

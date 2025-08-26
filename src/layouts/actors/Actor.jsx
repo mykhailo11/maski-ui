@@ -37,8 +37,7 @@ const References = ({ actor }) => {
                             (item, index) => <Profile
                                 key={index}
                                 textClassName="text-white text-nowrap"
-                                pictureClassName="w-20 comp-white-brd"
-                                title={item.title}
+                                pictureClassName="w-20 aspect-[3/2] comp-white-brd"
                                 link={`/shows#show${item.id}`}
                                 picture={item.picture}
                                 round={false}
@@ -57,7 +56,7 @@ const Actor = ({ actor }) => {
         <ExpandCard2
             id={`actor${actor.id}`}
             collapsed={collapsed}
-            containerClassName={`w-full max-w-[1000px] text-white comp-card comp-card-actor`}
+            containerClassName={`w-full max-w-[1200px] text-white comp-card comp-card-actor`}
             contentClassName="util-spacing-x-sm"
             title={<Header className={`text-white md:pt-0 util-spacing-t-sm`} label={actor.fullName} type={headerType.header} />}
             shortContent={<p className="util-spacing-t-sm">{actor.description}</p>}
