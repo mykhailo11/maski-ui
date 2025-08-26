@@ -11,7 +11,7 @@ const Videography = () => {
             <Loading loaded={videography.loaded}>
                 {
                     videography.content?.split(/\r*\n/)
-                        .filter(item => item !== null)
+                        .filter(item => item !== null && item?.length)
                         .map(
                             item => <Entry entry={`https://www.youtube.com/embed${/(\/[^\/]+)$/.exec(item)}`} />
                         )
