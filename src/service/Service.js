@@ -96,8 +96,12 @@ export const api = {
         ),
         endpoint: "/api/reviews",
         review: "/api/reviews/review"
-    }
+    },
 
+    partners: {
+        mapping: (partners) => partners,
+        endpoint: "/api/partners"
+    }
 
 };
 

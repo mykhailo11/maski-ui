@@ -18,6 +18,7 @@ const Footer = () => {
                     <div><Link to="/poster">{translator("afiche")}</Link></div>
                     <div><Link to="/shows">{translator("shows")}</Link></div>
                     <div><Link to="/reviews">{translator("reviews")}</Link></div>
+                    <div><Link to="/partners">{translator("partners")}</Link></div>
                 </div>
             </div>
             <div className="flex flex-col util-gap-sm util-gap-sm items-center">
