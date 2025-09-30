@@ -17,7 +17,7 @@ const Actors = () => {
                     itemClassName="lg:w-[calc(25%-1.5rem)]"
                     items={data.collection?.map(
                         (item, index) => <Profile key={index}
-                            containerClassName="basis-auto"
+                            containerClassName="basis-auto w-full"
                             pictureClassName="w-28 lg:w-40 aspect-square comp-yellow-brd shadow-[0_15px_15px_rgba(0,0,0,0.25)]"
                             textClassName="text-white text-sm text-center"
                             link={`/actors#actor${item.id}`}

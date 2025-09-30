@@ -17,7 +17,7 @@ const Extension = ({ show, extended }) => {
     );
 };
 
-const Preview = ({show, sliderClassName}) => (<ImageSlider pictures={show.previews} wrapperClassName={`${sliderClassName}`} />);
+const Preview = ({show, sliderClassName, extended}) => (<ImageSlider pictures={extended ? show.previews : show.previews.slice(1)} wrapperClassName={`${sliderClassName}`} />);
 
 const References = ({ show }) => {
     return (
@@ -78,7 +78,7 @@ const Show = ({ show, extended, itemClassName, titleClassName, sliderClassName }
             shortContent={<Extension show={show} extended={extended} />}
             longContent={<LongContent show={show} collapsed={collapsed} setCollapsed={setCollapsed} />}
             references={<References show={show} />}
-            preview={<Preview show={show} sliderClassName={sliderClassName} />}>
+            preview={<Preview extended={extended} show={show} sliderClassName={sliderClassName} />}>
             {collapsed && (
                 <div className="flex flex-col items-stretch justify-center util-gap-sm md:pt-0 util-spacing-t-sm">
                     <Actions show={show} collapsed={collapsed} setCollapsed={setCollapsed} />

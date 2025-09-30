@@ -11,7 +11,7 @@ export const scheduleScale = {
     large: {
         gap: "util-gap-sm",
         date: "text-6xl aspect-square w-28 pt-8",
-        caption: "text-4xl",
+        caption: "text-3xl",
         smallCaption: "text-4xl"
     }
 }

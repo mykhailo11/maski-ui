@@ -14,7 +14,7 @@ const Shows = () => {
         <TitlePanel title="shows" titleClassName="text-[var(--clr-yellow)]" className="flex flex-col items-center util-gap" containerClassName="comp-shows-home">
             <Loading loaded={data.loaded}>
                 <Carousel id="shows" containerClassName="w-full"
-                    itemClassName="w-full lg:w-[calc(33.4%-1.5rem)]"
+                    itemClassName="w-full max-w-[250px] lg:max-w-none lg:w-[calc(33.4%-1.5rem)]"
                     items={data.collection?.map(item => <Show show={item} key={item.id} />) ?? []} />
             </Loading>
             <Link to="/shows"><Button label="see-more" /></Link>

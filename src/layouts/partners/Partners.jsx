@@ -8,7 +8,7 @@ import Image from "../../components/image/Image";
 const Partners = () => {
     const data = useDataFetch(api.partners.endpoint, api.partners.mapping);
     return (
-        <TitlePanel titleClassName="text-[var(--clr-red)]" title="partners" className="flex flex-wrap justify-center util-gap" containerClassName="comp-partners">
+        <TitlePanel titleClassName="text-[var(--clr-red)]" title="partners" className="flex flex-wrap justify-center util-gap" containerClassName="min-h-screen comp-partners">
             <Loading loaded={data.loaded}>
                 {
                     data.collection.map(

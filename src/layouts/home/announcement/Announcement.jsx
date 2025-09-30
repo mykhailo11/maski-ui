@@ -33,7 +33,7 @@ const Announcement = () => {
             <motion.div animate={{ opacity: afiche.loaded ? 1 : 0 }} initial={{ opacity: afiche.loaded ? 1 : 0 }} className="util-switch util-gap justify-evenly items-center">
                 <ImageSlider pictures={afiche.item?.pictures ?? [placeholder]} full={false} wrapperClassName="w-auto lg:w-[40vw] " />
                 <div className="flex flex-col util-gap-sm">
-                    <a href={afiche.item?.link}><Header type={headerType.header} label={afiche.item?.title} className="text-black text-center hover:text-[var(--clr-yellow-darken)]" /></a>
+                    <a href={afiche.item?.link}><Header type={headerType.header} label={afiche.item?.title} className="text-black text-center w-full hover:text-[var(--clr-yellow-darken)]" /></a>
                     <Schedule date={afiche.item?.date} time={afiche.item?.time} price={afiche.item?.price} scale={scheduleScale.large} />
                 </div>
             </motion.div>
