@@ -28,7 +28,7 @@ export const api = {
                     show => ({
                         id: show.id,
                         title: show.title,
-                        picture: filesMapping(show.previews, placeholder)[0]
+                        picture: filesMapping(show.poster, placeholder)[0]
                     })
                 ) ?? []
             })
@@ -43,7 +43,7 @@ export const api = {
                 title: item.title,
                 description: item.shortDescription,
                 longDescription: item.description,
-                previews: filesMapping(item.previews, placeholder),
+                previews: filesMapping([...item.poster, ...item.previews], placeholder),
                 link: item.afiches ? item.afiches[0]?.checkoutLink ?? '' : '',
                 actors: item.actors?.map(
                     actor => ({
@@ -65,7 +65,7 @@ export const api = {
                 title: item.show.title,
                 description: item.show.shortDescription,
                 longDescription: item.show.description,
-                previews: filesMapping(item.show.previews, placeholder),
+                previews: filesMapping([...item.show.poster, ...item.show.previews], placeholder),
                 date: new Date(item.schedule),
                 time: item.time,
                 price: item.price,

@@ -18,7 +18,7 @@ const Announcement = () => {
         data,
         api.afiches.endpoint,
         data => ({
-            pictures: filesMapping(data.show.previews, placeholder),
+            pictures: filesMapping([...data.show.poster, ...data.show.previews], placeholder),
             title: data.show.title,
             date: new Date(data.schedule),
             time: data.time,
