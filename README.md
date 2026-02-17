@@ -1,17 +1,6 @@
-# React + Vite
+# Maski Show front-end application
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
-
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript and enable type-aware lint rules. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
-
-
-## Figma
-
-https://www.figma.com/design/s8GKQ5uVfLnwfdb5LmQheJ/КНОПКИ--КАРТОЧКИ-САЙТ-МАСКИ?node-id=0-1&p=f&t=iATFblQMF96T4ZaU-0
+Implementation involved 3 different stages:
+- Layouts: elements placing, simple animations, placeholders, almost no styling, focus on consistent design
+- Styling: colors, fonts, more animations
+- Backed: the most outstanding part there, but it is stored in a private repository 😁
